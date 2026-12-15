@@ -8,9 +8,9 @@ export function Hero({ entered }: { entered: boolean }) {
   return (
     <section id="home" className="hero dark" data-entered={entered}>
       <div className="hero__layer hero__pattern" />
-      <video className="hero__layer hero__video" data-parallax="0.12" data-parallax-max="60" src="media/hero_video_alpha.webm" autoPlay loop muted playsInline preload="auto" aria-hidden="true" />
+      <video className="hero__layer hero__video" data-parallax="0.25" data-parallax-max="120" src="media/hero_video_alpha.webm" autoPlay loop muted playsInline preload="auto" aria-hidden="true" />
       <img className="hero__layer hero__fade" src="media/hero_fade_alpha.png" alt="" />
-      <div className="hero__content" data-parallax="-0.05" data-parallax-max="30">
+      <div className="hero__content" data-parallax="-0.1" data-parallax-max="60">
         <h1 className="hero__title">
           Design, measure and ship
           <br />

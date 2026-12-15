@@ -29,22 +29,44 @@ export function Indicators() {
     io.observe(el); return () => io.disconnect();
   }, []);
 
+  // Mouse-drag for the single-row partners carousel (≤400px). Touch uses native horizontal scroll.
+  const partnersRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const el = partnersRef.current; if (!el) return;
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || el.scrollWidth <= el.clientWidth) return;
+      down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft; el.classList.add("is-dragging");
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - startX; if (Math.abs(dx) > 3) moved = true;
+      el.scrollLeft = startLeft - dx;
+    };
+    const onUp = () => { if (!down) return; down = false; el.classList.remove("is-dragging"); if (moved) window.setTimeout(() => { moved = false; }, 0); };
+    el.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => { el.removeEventListener("pointerdown", onDown); window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp); };
+  }, []);
+
   return (
     <section className="block02 dark">
       <div className="container block02__inner">
-        <div className="indicators" ref={ref} data-parallax="0.03" data-parallax-max="16">
+        <div className="indicators" ref={ref} data-parallax="0.07" data-parallax-max="36">
           {INDICATORS.map((it) => (
             <div className="indicator" key={it.caption[0]}>
               <p className="indicator__num mono" aria-label={`${it.value}${it.suffix}`}>
                 <span aria-hidden="true"><CountUp to={it.value} run={run} />{it.suffix}</span>
               </p>
-              <p className="indicator__cap">{it.caption.map((l) => <span key={l}>{l}</span>)}</p>
+              <p className="indicator__cap">{it.caption.map((l) => <span key={l}>{l}{" "}</span>)}</p>
             </div>
           ))}
         </div>
-        <ul className="partners" aria-label="Companies and clients" data-parallax="0.06" data-parallax-max="28">
+        <ul className="partners" ref={partnersRef} aria-label="Companies and clients" data-parallax="0.12" data-parallax-max="60">
           {PARTNERS.map((p) => (
-            <li className="partner" key={p.name}><span className="partner__logo" style={{ ["--logo" as string]: `url(${p.src})` }}><img src={p.src} alt={p.name} /></span></li>
+            <li className="partner" key={p.name}><span className="partner__logo" style={{ WebkitMaskImage: `url(${p.src})`, maskImage: `url(${p.src})` }}><img src={p.src} alt={p.name} draggable={false} /></span></li>
           ))}
         </ul>
       </div>

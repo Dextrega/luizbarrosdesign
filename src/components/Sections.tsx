@@ -12,7 +12,7 @@ const Label = ({ name, light }: { name: string; light?: boolean }) => (
 export function Quote() {
   return (
     <section className="block03 dark" aria-label="Quote">
-      <div className="block03__bg" data-parallax="0.06" data-parallax-max="30" data-placeholder="TODO: replace with the final background image" />
+      <div className="block03__bg" data-parallax="0.15" data-parallax-max="80" data-placeholder="TODO: replace with the final background image" />
       <div className="block03__box">
         <p className="block03__quote">“Good ideas are born from a good conversation. Good solutions are crafted through strategy, boldness, and personality.”</p>
         <img className="block03__avatar" src="img/avatar.png" alt="Luiz Barros" width={48} height={48} />
@@ -60,8 +60,8 @@ export function Principles() {
           {PRINCIPLES.map((p) => (
             <li className="principle" key={p.n}>
               <span className="principle__n mono">{p.n}</span>
-              <p className="principle__title">{p.title.map((l) => <span key={l}>{l}<br /></span>)}</p>
-              <p className="principle__text">{p.text.map((l) => <span key={l}>{l}<br /></span>)}</p>
+              <p className="principle__title">{p.title.map((l) => <span key={l}>{l}<br />{" "}</span>)}</p>
+              <p className="principle__text">{p.text.map((l) => <span key={l}>{l}<br />{" "}</span>)}</p>
             </li>
           ))}
         </ol>
@@ -124,7 +124,7 @@ export function Chat() {
       <div className="container block08__inner">
         <div className="chat" ref={ref} data-seen={seen}>
           <div className="chat__frame">
-            <img className="chat__img" src="img/img2.jpg" alt="Luiz Barros reading a message on his phone" data-parallax="0.04" data-parallax-max="24" />
+            <img className="chat__img" src="img/img2.jpg" alt="Luiz Barros reading a message on his phone" data-parallax="0.09" data-parallax-max="50" />
           </div>
           <div className="msg msg--in">
             <p>Hey man! I pushed a fix to prod—kind of a "Marcos Design" special, hehe. You can take a look and tweak it later, right? 🫣</p>

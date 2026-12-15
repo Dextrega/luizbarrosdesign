@@ -17,3 +17,4 @@ Vite + React + TypeScript, plain CSS (tokens mirror the Figma variables). `npm i
 | Icons | `@omn1/icons` (Lucide) | ArrowUpRight, Plus, Minus, CheckCheck |
 
 Dark-mode Surface/Neutral/{VerySubtle,Medium,Strong} come from the DS ramp (`Key.Neutral`, Dark.json). Only Opacity/Inverse/Subtle (dark) is inferred.
+Build the single-file artifact: `npx vite build -c vite.artifact.config.ts && python3 -I scripts/assemble.py .`
