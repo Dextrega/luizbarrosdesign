@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FAQ, FOOTER_NAV, LINKS, MARQUEE_WORDS, PRINCIPLES, WORK } from "../content";
+import { FAQ, FOOTER_NAV, LINKS, MARQUEE_ROWS, PRINCIPLES, WORK } from "../content";
 import { ButtonCTA } from "./ButtonCTA";
 import { go } from "./Header";
 import { CheckCheck, Minus, Plus } from "./Icons";
@@ -22,14 +22,22 @@ export function Quote() {
 }
 
 export function About() {
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const [hl, setHl] = useState(false);
+  useEffect(() => {
+    const el = headRef.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setHl(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section id="about" className="block04 light">
       <div className="container block04__inner">
         <div className="block04__head">
           <Label name="about_me" />
-          <h2 className="title">
+          <h2 className={`title${hl ? " is-in" : ""}`} ref={headRef}>
             I'm a Brazilian product designer and AI design engineer who likes hard, operational problems:{" "}
-            <em className="serif">the flows where people lose time, money or patience.</em>
+            <em className="serif serif--hl">the flows where people lose time, money or patience.</em>
           </h2>
         </div>
         <div className="block04__cols">
@@ -70,16 +78,16 @@ export function Principles() {
   );
 }
 
-/** Block06 — endless lettering. Row1 moves left, Row2 right, Row3 left; each track holds two copies so the loop restarts seamlessly. */
+/** Block06 — endless lettering. Rows alternate left / right (4 rows); each track holds two copies so the loop restarts seamlessly. */
 export function Marquee() {
-  const rows = [{ dir: "left", dur: 70, delay: 0 }, { dir: "right", dur: 80, delay: -24 }, { dir: "left", dur: 75, delay: -48 }] as const;
+  const rows = [{ dir: "left", dur: 70, delay: 0 }, { dir: "right", dur: 80, delay: -24 }, { dir: "left", dur: 75, delay: -48 }, { dir: "right", dur: 85, delay: -36 }] as const;
   return (
     <section className="block06 light" aria-hidden="true">
       {rows.map((r, i) => (
         <div className="block06__row" key={i}>
           <div className={`block06__track block06__track--${r.dir}`} style={{ animationDuration: `${r.dur}s`, animationDelay: `${r.delay}s` }}>
             {[0, 1].map((k) => (
-              <div className="block06__set" key={k}>{MARQUEE_WORDS.map((w) => <span key={w}>{w}</span>)}</div>
+              <div className="block06__set" key={k}>{MARQUEE_ROWS[i].map((w) => <span key={w}>{w}</span>)}</div>
             ))}
           </div>
         </div>
@@ -131,7 +139,7 @@ export function Chat() {
             <div className="msg__meta mono"><span>— Dev Marcos</span><span>17:59</span></div>
           </div>
           <div className="msg msg--out">
-            <p>Np, hehe! I’ll let the PM know about your push and document it in the task. 😘</p>
+            <p>Np, hehe! I’ll let the Tech Lead know about your push and document it in the task. 😘</p>
             <div className="msg__meta msg__meta--out mono"><span>18:01</span><CheckCheck className="msg__check" width={16} height={16} /></div>
           </div>
         </div>

@@ -58,7 +58,12 @@ export const PRINCIPLES = [
   { n: ".06", title: ["Reuse", "on purpose"], text: ["Design systems make the next release faster."] },
 ];
 
-export const MARQUEE_WORDS = ["DISCOVERY", "RESEARCH", "USABILITY", "JOURNEY", "SERVICE", "PRODUCT", "PROTOTYPE", "DESIGN", "TOKENS"];
+export const MARQUEE_ROWS = [
+  ["DISCOVERY", "RESEARCH", "STRATEGY", "UX", "UI", "INTERACTION", "PROTOTYPING", "USABILITY", "ACCESSIBILITY", "JOURNEY"],
+  ["TOKENS", "COMPONENTS", "FIGMA", "FRONT-END", "HANDOFF", "REACT", "TYPESCRIPT", "TAILWIND", "STORYBOOK"],
+  ["AI-FIRST", "AGENTS", "PROMPTING", "GENERATIVE", "METRICS", "LEADERSHIP", "FINTECH", "SAAS", "B2B", "MOBILE", "HEALTHTECH"],
+  ["CLOUD", "QUANTUM", "AR", "NEURO", "IOT", "AUTONOMOUS", "BIOTECH", "SYNTHETIC", "NANOTECH", "SUSTAINABILITY", "VR"],
+];
 
 /** Labels from Figma Block07 (hidden Label frames 207:3179 / 180:496 / 207:3185 / 207:3191 / 207:3199). */
 export const WORK = [
