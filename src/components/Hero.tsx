@@ -4,7 +4,7 @@ import { go } from "./Header";
 import { Typewriter } from "./Typewriter";
 
 /** Layer order (bottom → top): background-color > pattern > video > fade > content. */
-export function Hero({ entered }: { entered: boolean }) {
+export function Hero({ entered, onContact }: { entered: boolean; onContact: () => void }) {
   return (
     <section id="home" className="hero dark" data-entered={entered}>
       <div className="hero__layer hero__pattern" />
@@ -21,7 +21,7 @@ export function Hero({ entered }: { entered: boolean }) {
         </p>
         <div className="hero__actions">
           <ButtonCTA className="w-x20" appearance="outlined" href="#work" onClick={go("work")}>MY WORK</ButtonCTA>
-          <ButtonCTA className="w-x20" appearance="solid" href="#faq" onClick={go("faq")}>LET'S TALK</ButtonCTA>
+          <ButtonCTA className="w-x20" appearance="solid" onClick={onContact}>LET'S TALK</ButtonCTA>
         </div>
       </div>
     </section>

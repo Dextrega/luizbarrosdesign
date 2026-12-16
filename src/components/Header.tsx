@@ -12,7 +12,7 @@ type Theme = "dark" | "light";
  * (theme "dark" tokens), light surface → dark content (theme "light" tokens). Menu items enter with the
  * ease-out-slow-600ms spring (mass 1 · stiffness 80 · damping 20), staggered.
  */
-export function Header({ entered }: { entered: boolean }) {
+export function Header({ entered, onContact }: { entered: boolean; onContact: () => void }) {
   const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => {
     let raf = 0;
@@ -58,8 +58,7 @@ export function Header({ entered }: { entered: boolean }) {
           ))}
         </nav>
         <span className="menu-item" style={{ ["--i" as string]: NAV.length }}>
-          {/* No destination yet: the "Let's talk" screen will be created later. */}
-          <ButtonCTA size="sm" appearance="solid">LET'S TALK</ButtonCTA>
+          <ButtonCTA size="sm" appearance="solid" onClick={onContact}>LET'S TALK</ButtonCTA>
         </span>
       </div>
     </header>
