@@ -158,17 +158,6 @@ export function Faq() {
           <h2 className="title">Frequently<br />Asked Question</h2>
         </div>
         <div className="block09__body">
-          <div className="block09__side">
-            <figure className="testimonial">
-              <blockquote>“Working with Luiz was extremely rewarding. I learned a great deal while sharing plenty of laughs. A fantastic experience with a multi-talented guy. I hope we see each other again soon!”</blockquote>
-              <figcaption className="mono caption">— Thiago, Sr Product Designer @tembici</figcaption>
-            </figure>
-            <div className="contacts">
-              <ButtonCTA appearance="solid" href={LINKS.bookCall}>BOOK A 30 MIN CALL</ButtonCTA>
-              <ButtonCTA appearance="ghost" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">&lt; linkedin.com/in/luizbarrosdesign /&gt;</ButtonCTA>
-              <ButtonCTA appearance="ghost" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">&lt; wa.me/+5511945835876 /&gt;</ButtonCTA>
-            </div>
-          </div>
           <div className="faq">
             {FAQ.map((it, i) => {
               const isOpen = open === i;
@@ -186,6 +175,17 @@ export function Faq() {
                 </div>
               );
             })}
+          </div>
+          <div className="block09__side">
+            <figure className="testimonial">
+              <blockquote>“Working with Luiz was extremely rewarding. I learned a great deal while sharing plenty of laughs. A fantastic experience with a multi-talented guy. I hope we see each other again soon!”</blockquote>
+              <figcaption className="mono caption">— Thiago, Sr Product Designer @tembici</figcaption>
+            </figure>
+            <div className="contacts">
+              <ButtonCTA appearance="solid" href={LINKS.bookCall}>BOOK A 30 MIN CALL</ButtonCTA>
+              <ButtonCTA appearance="ghost" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">&lt; linkedin.com/in/luizbarrosdesign /&gt;</ButtonCTA>
+              <ButtonCTA appearance="ghost" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">&lt; wa.me/+5511945835876 /&gt;</ButtonCTA>
+            </div>
           </div>
         </div>
       </div>

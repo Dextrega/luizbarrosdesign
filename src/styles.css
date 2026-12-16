@@ -199,7 +199,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .principle__text { width: 240px; color: var(--on-light-vstrong); }
 
 /* Block06 — endless lettering: Row1 ← , Row2 → , Row3 ← */
-.serif--hl { background-image: linear-gradient(var(--op-primary-subtle), var(--op-primary-subtle)); background-repeat: no-repeat; background-position: 0 50%; background-size: 0% var(--hl-h, 56px); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 400ms ease-out; }
+.serif--hl { background-image: linear-gradient(var(--op-primary-subtle), var(--op-primary-subtle)); background-repeat: no-repeat; background-position: 0 50%; background-size: 0% var(--hl-h, 56px); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 400ms ease-out 1000ms; }
 .is-in .serif--hl { background-size: 100% var(--hl-h, 56px); }
 .block06 { padding-top: 128px; padding-bottom: 0; overflow: hidden; font-family: var(--mono); font-size: 120px; line-height: 120px; letter-spacing: -2.4px; white-space: nowrap; }
 .block06__row { overflow: hidden; width: 100%; }
@@ -244,7 +244,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .block09__inner { height: 1280px; box-sizing: border-box; padding-block: var(--sp-xl); display: flex; flex-direction: column; gap: var(--sp-xl); }
 .block09__head { display: flex; flex-direction: column; gap: var(--sp-md); padding-right: var(--sp-ultra); }
 .block09__body { flex: 1 1 0; min-height: 0; display: flex; gap: var(--sp-ultra); align-items: flex-start; } /* fills the fixed 1280px container, so the accordion never resizes the left column */
-.block09__side { width: 400px; flex-shrink: 0; align-self: flex-start; height: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 128px; }
+.block09__side { width: 400px; flex-shrink: 0; align-self: flex-start; height: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 64px; }
 .testimonial { display: flex; flex-direction: column; gap: var(--sp-sm); padding: var(--sp-md); background: var(--on-dark-vsubtle); }
 .testimonial figcaption { color: var(--on-dark-strong); text-align: right; }
 .contacts { display: flex; flex-direction: column; gap: var(--sp-sm); }
