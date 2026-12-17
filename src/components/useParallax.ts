@@ -4,7 +4,7 @@ import { useEffect } from "react";
  * Subtle parallax. Elements with data-parallax="<speed>" (and optional data-parallax-max="<px>") get a --py offset
  * derived from where their section sits relative to the viewport centre.
  */
-export function useParallax() {
+export function useParallax(routeKey?: string) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let raf = 0;
@@ -12,7 +12,7 @@ export function useParallax() {
       raf = 0;
       const vc = window.innerHeight / 2;
       for (const el of els) {
-        const host = (el.closest("section, footer") as HTMLElement) ?? el;
+        const host = (el.closest("[data-parallax-host], section, footer") as HTMLElement) ?? el;
         const r = host.getBoundingClientRect();
         if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
         const speed = parseFloat(el.dataset.parallax || "0.05");
@@ -27,5 +27,5 @@ export function useParallax() {
     window.addEventListener("resize", on);
     const iv = window.setInterval(on, 120);
     return () => { window.removeEventListener("scroll", on, true); window.removeEventListener("resize", on); clearInterval(iv); cancelAnimationFrame(raf); };
-  }, []);
+  }, [routeKey]);
 }

@@ -66,12 +66,13 @@ export const MARQUEE_ROWS = [
 ];
 
 /** Labels from Figma Block07 (hidden Label frames 207:3179 / 180:496 / 207:3185 / 207:3191 / 207:3199). */
-export const WORK = [
+/** `to` = internal route of the case study page (only BikeItaú has one so far). */
+export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" }[] = [
   { n: ".01", meta: "@vicorebr / 2026", title: "Vicore Telemedicine & Weightloss", img: "img/work-vicore.jpg" },
   { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.jpg" },
   { n: ".03", meta: "@alelo / 2025", title: "MeuAlelo Platform\n& RangoDS", img: "img/work-alelo.webp" },
   { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.jpg" },
-  { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg" },
+  { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },
 ];
 
 export const FAQ = [
@@ -86,3 +87,63 @@ export const FAQ = [
   { q: "Can I work with international teams?", a: "Yes. I'm fluent in English (C1), native in Portuguese and based in São Paulo (UTC−3)." },
   { q: "How do we get started?", a: "Book a 30-minute call. Tell me the problem, the timeline and who's involved." },
 ];
+
+/**
+ * Case study: BikeItaú & iFood App (Figma 260:1635). Copy comes from the Figma frame.
+ * MEDIA: drop the final file paths here (relative to /public, e.g. "media/itau-hero.webm" or "img/itau-01.jpg"); empty = grey placeholder.
+ */
+export const ITAU_MEDIA: Record<string, { src: string; alt?: string; poster?: string } | undefined> = {
+  hero: undefined, img01: undefined, img02: undefined, img03: undefined, img04: undefined, img05: undefined, img06: undefined,
+  img07: undefined, img08: undefined, img09: undefined, img10: undefined, img11: undefined,
+};
+
+export const ITAU = {
+  slug: "work-itau",
+  likeBase: 247,
+  title: "BikeItaú & Ifood App",
+  meta: "@Tembici  /  2018",
+  subtitle: "How an app redesign, a multi-brand design system, and a gamification program helped scale Tembici’s micromobility services with greater safety and better bike availability.",
+  context: [
+    "I worked as a Senior Product Designer across multiple squads at tembici, working on the BikeItaú and iFood Pedal products. I led the design work for the app redesign (Android and iOS), helped create the tembici Design System, designed enhanced fraud prevention with MFA authentication, and led the discovery for the Mão na Roda station rebalancing program.",
+    "The BikeItaú app served hundreds of thousands of users* across several cities, but it had visual inconsistencies, legacy flows, and a fragmented codebase. At the same time, operations faced two critical issues: an increase in registration fraud and an uneven distribution of bicycles across stations.",
+  ],
+  scope: [
+    ["App redesign (Android and iOS)", "Facelift to align the app with the brand identity, incorporating standards from the design system and the new monolithic development architecture"],
+    ["Kickoff of the tembici Design System", "Multi-brand foundation to provide scalability, consistency, and adaptability for new features"],
+    ["MFA Authentication (SafetyMails + Truora)", "Enhanced fraud prevention: real-time email validation (blocking temporary, duplicate, and fake email addresses) and a second factor through bureau data checks"],
+    ["Rebalancing + Mão na Roda", "Encourage users to return bikes to stations with low availability through gamification (points, challenges, and coupons from benefits partners)"],
+  ] as const,
+  whatIf: { lead: "Transforming mobility in the country’s busiest city into something ", em: "simple, easy, and enjoyable." },
+  challenge: [
+    "Map the end-to-end operation using a consumer journey map and service blueprint",
+    "Create personas based on quantitative data and interviews",
+    "Give the entire application a facelift",
+    "Create the multi-brand Design System and shared repositories",
+    "Work with engineering to define a monolithic architecture focused on scalability, data analysis, and performance",
+    "Increase security and fight fraud without adding friction to registration",
+    "Rework the acquisition, onboarding, and recovery journeys",
+    "Create the rebalancing program journey",
+    "Redesign the unlocking and route UX",
+    "Conduct product discovery for Mão na Roda and iFood Pedal",
+  ],
+  tools: "Figma, Maze, Hotjar, DBeaver, Power BI, Google Analytics, Jira, Asana, Google Meet, Storybook, zeroheight.",
+  activities: "Android and iOS apps, Landing Page, Design System, Usability Testing, Personas, Design Studio, Consumer Journey Map, Service Blueprint, Product Discovery, Data Analysis.",
+  // NOTE: cards 1 and 4 repeat the same title/text in the Figma frame; kept as designed until the copy is confirmed.
+  insights: [
+    { icon: "unlock", title: "Unlocking was the biggest pain point", text: "~1 in every 5 rental attempts failed or had to be repeated, and users did not understand what was happening on the screen." },
+    { icon: "parking", title: "Availability anxiety drove behavior", text: "Users avoided “risky” stations because they feared they would not find an open dock to return a bike or a bike to rent." },
+    { icon: "shield", title: "Fraud was concentrated in registration", text: "A significant share of suspicious new accounts (~9%) used disposable or duplicate email addresses to exploit promotions and free first rides." },
+    { icon: "question", title: "Unlocking was the biggest pain point", text: "~1 in every 5 rental attempts failed or had to be repeated, and users did not understand what was happening on the screen." },
+    { icon: "gift", title: "Tangible rewards outperformed abstract ones", text: "In testing, coupons from partners generated more interest than points without a clear purpose." },
+  ] as const,
+  insightsNote: "Combining interviews (n = 18*), data analysis (DBeaver + Power BI), Hotjar recordings, and Maze tests.",
+  solutionTitle: "From design to solution",
+  placeholderText: "Elementum malesuada condimentum sagittis gravida. Sem volutpat id odio viverra scelerisque aliquam vitae tellus in. Purus pellentesque mauris at amet neque pharetra eget urna mollis.",
+  kpis: [
+    { title: "App redesign and unlocking UX", media: "img08", from: 79, to: 89, unit: "%", label: "Task Success Rate", badge: "+12.6%", caption: "Unlocking on the 1st attempt." },
+    { title: "Acquisition, onboarding, and recovery", media: "img09", from: 31, to: 35, unit: "%", label: "Conversion Rate", badge: "+7.3%", caption: "Acquisition funnel—from the start of registration to successful purchase." },
+    { title: "Rebalancing and the Mão na Roda Program", media: "img10", from: 0, to: 11, unit: "%", label: "Opt-in / Adoption Rate", badge: "+11 p.p.", caption: "Users who opted into the program." },
+    { title: "Product and operational results", media: "img11", from: 31, to: 35, unit: "%", label: "Availability", badge: "+7.3%", caption: "Critical stations during peak hours (7:00 to 10:00 and 17:00 to 20:00)." },
+  ] as const,
+  rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
+};

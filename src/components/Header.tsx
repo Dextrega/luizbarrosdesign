@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
 import { HEADER_H, scrollToId } from "../lib/scroll";
+import { navigate } from "../lib/route";
 import { NAV } from "../content";
 import { ButtonCTA } from "./ButtonCTA";
 
-export const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); scrollToId(id, id === "home" ? 0 : HEADER_H); };
+/** Anchor click: scroll when the target is on this page, otherwise go to the home route first (e.g. from a case study) and scroll there. */
+export const go = (id: string) => (e: React.MouseEvent) => {
+  e.preventDefault();
+  if (!document.getElementById(id)) return navigate("/", id);
+  scrollToId(id, id === "home" ? 0 : HEADER_H);
+};
 
 type Theme = "dark" | "light";
 

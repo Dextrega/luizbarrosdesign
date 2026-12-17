@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { FAQ, FOOTER_NAV, LINKS, MARQUEE_ROWS, PRINCIPLES, WORK } from "../content";
 import { ButtonCTA } from "./ButtonCTA";
 import { go } from "./Header";
+import { hrefFor, linkTo, type Route } from "../lib/route";
 import { CheckCheck, Minus, Plus } from "./Icons";
 
-const Label = ({ name, light }: { name: string; light?: boolean }) => (
+export const Label = ({ name, light }: { name: string; light?: boolean }) => (
   <p className={`label mono ${light ? "label--light" : ""}`}><span className="label__dim">&lt; </span>{name}<span className="label__dim"> /&gt;</span></p>
 );
 
@@ -97,14 +98,16 @@ export function Marquee() {
 }
 
 /** Block07 — every card has the hover/focus state shown on Card2 of the frame. Images are placeholders. */
-export function Work() {
+export function Work({ excludeTo, bordered }: { excludeTo?: Route; bordered?: boolean } = {}) {
+  const items = WORK.filter((c) => !excludeTo || c.to !== excludeTo);
   return (
-    <section id="work" className="block07 dark">
+    <section id="work" className={`block07 dark${bordered ? " block07--bordered" : ""}`}>
       <div className="container block07__inner">
         <Label name="my_work" light />
-        <div className="gallery">
-          {WORK.map((c) => (
-            <a className="card" href="#work" key={c.n} onClick={(e) => e.preventDefault()} aria-label={`${c.title.replace("\n", " ")} — ${c.meta}`}>
+        <div className="gallery" style={{ ["--n" as string]: items.length }}>
+          {items.map((c) => (
+            <a className="card" key={c.n} aria-label={`${c.title.replace("\n", " ")} — ${c.meta}`}
+              {...(c.to ? { href: hrefFor(c.to), onClick: linkTo(c.to) } : { href: "#work", onClick: (e: React.MouseEvent) => e.preventDefault() })}>
               <img className="card__img" src={c.img} alt="" loading="lazy" />
               <div className="card__label mono">
                 <div className="card__meta"><span>{c.n}</span><span>{c.meta}</span></div>
