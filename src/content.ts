@@ -77,10 +77,10 @@ export const WORK: { n: string; meta: string; title: string; img: string; to?: "
 
 export const FAQ = [
   { q: "What do I do?", a: "I'm a product designer who also builds. I cover discovery, strategy, UX/UI, design systems and design-to-code." },
-  { q: "What kinds of roles I’m open to?", a: "Lead, Staff or Senior Product Designer roles, especially with design systems or AI products. Remote or hybrid in São Paulo." },
+  { q: "What kinds of roles am I open to?", a: "Lead, Staff or Senior Product Designer roles, especially with design systems or AI products. Remote or hybrid in São Paulo." },
   { q: "Do I take freelance or consulting work?", a: "Focused engagements such as UX audits or advisory, yes. Full product builds go through OMN1 Design." },
   { q: "What is the difference between me and OMN1 Design?", a: "This site is my own work and career. OMN1 is the studio I founded, with its own team and contracts." },
-  { q: "Which industries I know best?", a: "Fintech, mobility, proptech and telecom. I'm open to new ones, and discovery is how I get up to speed." },
+  { q: "Which industries do I know best?", a: "Fintech, mobility, proptech and telecom. I'm open to new ones, and discovery is how I get up to speed." },
   { q: "Do I write code as a developer?", a: "Yes. I work with React, TypeScript and HTML/CSS, using Claude Code and MCP to connect design systems to production." },
   { q: "How do I use AI in my work?", a: "To speed up research synthesis, prototyping and design-to-code. Decisions and quality checks stay with people." },
   { q: "How do I measure success?", a: "With a metric agreed before design starts, such as activation, conversion, time on task or drop-off." },
@@ -128,22 +128,20 @@ export const ITAU = {
   ],
   tools: "Figma, Maze, Hotjar, DBeaver, Power BI, Google Analytics, Jira, Asana, Google Meet, Storybook, zeroheight.",
   activities: "Android and iOS apps, Landing Page, Design System, Usability Testing, Personas, Design Studio, Consumer Journey Map, Service Blueprint, Product Discovery, Data Analysis.",
-  // NOTE: cards 1 and 4 repeat the same title/text in the Figma frame; kept as designed until the copy is confirmed.
   insights: [
     { icon: "unlock", title: "Unlocking was the biggest pain point", text: "~1 in every 5 rental attempts failed or had to be repeated, and users did not understand what was happening on the screen." },
     { icon: "parking", title: "Availability anxiety drove behavior", text: "Users avoided “risky” stations because they feared they would not find an open dock to return a bike or a bike to rent." },
     { icon: "shield", title: "Fraud was concentrated in registration", text: "A significant share of suspicious new accounts (~9%) used disposable or duplicate email addresses to exploit promotions and free first rides." },
-    { icon: "question", title: "Unlocking was the biggest pain point", text: "~1 in every 5 rental attempts failed or had to be repeated, and users did not understand what was happening on the screen." },
+    { icon: "question", title: "Users did not know why they should return bikes to a different station", text: "Without an explanation, the rebalancing request felt like an imposition rather than a benefit." },
     { icon: "gift", title: "Tangible rewards outperformed abstract ones", text: "In testing, coupons from partners generated more interest than points without a clear purpose." },
   ] as const,
   insightsNote: "Combining interviews (n = 18*), data analysis (DBeaver + Power BI), Hotjar recordings, and Maze tests.",
   solutionTitle: "From design to solution",
-  placeholderText: "Elementum malesuada condimentum sagittis gravida. Sem volutpat id odio viverra scelerisque aliquam vitae tellus in. Purus pellentesque mauris at amet neque pharetra eget urna mollis.",
-  kpis: [
-    { title: "App redesign and unlocking UX", media: "img08", from: 79, to: 89, unit: "%", label: "Task Success Rate", badge: "+12.6%", caption: "Unlocking on the 1st attempt." },
-    { title: "Acquisition, onboarding, and recovery", media: "img09", from: 31, to: 35, unit: "%", label: "Conversion Rate", badge: "+7.3%", caption: "Acquisition funnel—from the start of registration to successful purchase." },
-    { title: "Rebalancing and the Mão na Roda Program", media: "img10", from: 0, to: 11, unit: "%", label: "Opt-in / Adoption Rate", badge: "+11 p.p.", caption: "Users who opted into the program." },
-    { title: "Product and operational results", media: "img11", from: 31, to: 35, unit: "%", label: "Availability", badge: "+7.3%", caption: "Critical stations during peak hours (7:00 to 10:00 and 17:00 to 20:00)." },
+    kpis: [
+    { title: "App redesign and unlocking UX", text: "Unlocking was where most rentals failed. I redesigned the unlock and route flow so people can tell what the app is doing at every step, and tracked how many get a bike on the first attempt.", media: "img08", from: 79, to: 89, unit: "%", label: "Task Success Rate", badge: "+12.6%", caption: "Unlocking on the 1st attempt." },
+    { title: "Acquisition, onboarding, and recovery", text: "Registration was rebuilt to fight fraud without adding friction: real-time email validation and a second factor through bureau data checks, inside clearer acquisition, onboarding, and recovery journeys.", media: "img09", from: 31, to: 35, unit: "%", label: "Conversion Rate", badge: "+7.3%", caption: "Acquisition funnel—from the start of registration to successful purchase." },
+    { title: "Rebalancing and the Mão na Roda Program", text: "A gamified program with points, challenges, and coupons from benefits partners invites users to return bikes to stations with low availability. The metric shows how many users opted in.", media: "img10", from: 0, to: 11, unit: "%", label: "Opt-in / Adoption Rate", badge: "+11 p.p.", caption: "Users who opted into the program." },
+    { title: "Product and operational results", text: "With the new flows and the rebalancing program working together, bikes became easier to find where they are needed most. Availability is measured at critical stations during peak hours.", media: "img11", from: 68, to: 77, unit: "%", label: "Availability", badge: "+24%", caption: "Critical stations during peak hours (7:00 to 10:00 and 17:00 to 20:00)." },
   ] as const,
   rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
 };

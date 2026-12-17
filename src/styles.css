@@ -434,7 +434,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .b1 { position: relative; min-height: 800px; display: flex; align-items: flex-end; background: #000; overflow: hidden; }
 .media--hero { position: absolute; inset: 0; background: #0d0d0d; color: #ffffff7a; }
 .b1__card { position: relative; width: min(800px, 100%); padding: var(--sp-xl) var(--sp-xxl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-md); background: #fff; color: #141414; }
+/* ButtonBack (Figma 263:2034): DS ButtonCTA MD · Neutral · Solid on dark-mode tokens → white fill, #141414 text; hover/press from the DS */
 .b1__back { padding-inline: var(--sp-sm); }
+.b1__back > span { display: inline-flex; align-items: center; gap: var(--sp-xs); }
 .b1__head { display: flex; flex-direction: column; gap: var(--sp-md); }
 .b1__title { margin: 0; font-weight: 400; font-size: 80px; line-height: 80px; letter-spacing: -1.6px; }
 .b1__meta { margin: 0; font-size: 14px; line-height: 20px; white-space: pre; }
@@ -461,9 +463,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .b7__inner .media { height: 640px; }
 
 /* Block04 / 08 */
+.b4 .serif--hl { background-image: linear-gradient(#734bd28f, #734bd28f); } /* opacity/primary/strong rgba(115,75,210,.56) */
 .b4__inner, .b8__inner { padding-block: var(--sp-xxl); display: flex; flex-direction: column; gap: var(--sp-md); padding-right: var(--sp-ultra); }
 .b4__inner, .b8__inner { width: min(var(--container), 100% - 48px); }
-.b8__inner { padding-top: 0; }
+.b8__inner { padding-top: 0; padding-bottom: var(--sp-xl); }
 
 /* Block06 */
 .b6__inner { padding-block: var(--sp-xxl); display: flex; gap: var(--sp-xxl); align-items: flex-start; }

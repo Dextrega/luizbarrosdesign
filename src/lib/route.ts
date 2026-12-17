@@ -39,10 +39,13 @@ export function navigate(to: Route, scrollTo?: string) {
 }
 
 export const useRoute = (): Route =>
-  useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, () => current, () => "/" as Route);
+  useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, () => current, () => current);
 
 /** onClick for <a href={hrefFor(route)}>: plain left clicks navigate in-app; modified clicks keep the browser's behaviour. */
 export const linkTo = (to: Route, scrollTo?: string) => (e: React.MouseEvent) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); navigate(to, scrollTo);
 };
+
+/** Build-time only (scripts/postbuild.mjs): render a given route to static HTML. */
+export function __prerenderRoute(r: Route) { current = r; }

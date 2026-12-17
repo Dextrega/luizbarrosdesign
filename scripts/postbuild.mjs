@@ -1,0 +1,88 @@
+// After `vite build`: prerender "/" and "/work-itau" into static HTML (crawlers / LLMs without JS) and write SEO files.
+// SITE_URL (env) is the canonical origin; switch it when the custom domain is live.
+// VITE_CONTACT_EMAIL (env, optional) is added to the structured data / llms.txt when set.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createServer } from "vite";
+
+const SITE = (process.env.SITE_URL || "https://luizbarrosdesign.vercel.app").replace(/\/$/, "");
+const MAIL = process.env.VITE_CONTACT_EMAIL || "";
+const today = new Date().toISOString().slice(0, 10);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
+try {
+  const { render } = await vite.ssrLoadModule("/src/prerender.tsx");
+  const content = await vite.ssrLoadModule("/src/content.ts");
+  const template = readFileSync("dist/index.html", "utf8");
+
+  const person = {
+    "@type": "Person", "@id": `${SITE}/#person`, name: "Luiz Barros", url: SITE,
+    jobTitle: "Lead Product Designer & AI Engineer",
+    description: "Brazilian product designer and AI design engineer with 12+ years in fintech, mobility, proptech and telecom. Founder of OMN1 Design.",
+    image: `${SITE}/img/img1.jpg`, ...(MAIL ? { email: `mailto:${MAIL}` } : {}),
+    address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressCountry: "BR" },
+    sameAs: [content.LINKS.linkedin, content.LINKS.instagram],
+    knowsAbout: ["Product design", "Design systems", "UX/UI design", "AI-assisted design", "Design-to-code", "Fintech", "Mobility", "Proptech"],
+    knowsLanguage: ["en", "pt"],
+    worksFor: { "@type": "Organization", name: "OMN1 Design" },
+  };
+  const pages = [
+    {
+      route: "/", file: "dist/index.html", path: "/",
+      title: "Luiz Barros - Lead Product Designer & AI Engineer",
+      desc: "Luiz Barros is a Lead Product Designer & AI Engineer in São Paulo. 12+ years turning complex journeys in fintech, mobility and proptech into simple, measurable products, from discovery to front-end.",
+      ld: [
+        { "@context": "https://schema.org", "@graph": [person, { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Luiz Barros", inLanguage: "en-US", publisher: { "@id": `${SITE}/#person` } }] },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: content.FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      ],
+    },
+    {
+      route: "/work-itau", file: "dist/work-itau.html", path: "/work-itau",
+      title: "BikeItaú & Ifood App - Luiz Barros",
+      desc: content.ITAU.subtitle,
+      ld: [{
+        "@context": "https://schema.org", "@type": "CreativeWork", name: content.ITAU.title, url: `${SITE}/work-itau`, description: content.ITAU.subtitle,
+        creator: { "@id": `${SITE}/#person` }, about: "Product design case study: app redesign, multi-brand design system, MFA fraud prevention and a gamified rebalancing program for Tembici's BikeItaú and iFood Pedal.",
+        inLanguage: "en-US", isPartOf: { "@id": `${SITE}/#website` },
+      }],
+    },
+  ];
+
+  for (const pg of pages) {
+    const url = SITE + (pg.path === "/" ? "/" : pg.path);
+    const head = [
+      `<meta name="description" content="${esc(pg.desc)}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      `<meta property="og:type" content="${pg.route === "/" ? "website" : "article"}" />`,
+      `<meta property="og:site_name" content="Luiz Barros" />`,
+      `<meta property="og:title" content="${esc(pg.title)}" />`,
+      `<meta property="og:description" content="${esc(pg.desc)}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:image" content="${SITE}/img/img1.jpg" />`,
+      `<meta property="og:locale" content="en_US" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
+      `<meta name="twitter:title" content="${esc(pg.title)}" />`,
+      `<meta name="twitter:description" content="${esc(pg.desc)}" />`,
+      `<meta name="twitter:image" content="${SITE}/img/img1.jpg" />`,
+      ...pg.ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`),
+    ].join("\n    ");
+    const html = render(pg.route);
+    const out = template
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(pg.title)}</title>`)
+      .replace(/<meta name="description"[^>]*>\s*/, "")
+      .replace("</head>", () => `  ${head}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+    if (!out.includes(html.slice(0, 40))) throw new Error("prerender injection failed for " + pg.route);
+    writeFileSync(pg.file, out);
+    console.log(`prerendered ${pg.route} → ${pg.file} (${(html.length / 1024).toFixed(0)} kB)`);
+  }
+
+  writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    pages.map((p) => `  <url><loc>${SITE}${p.path === "/" ? "/" : p.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+  const faq = content.FAQ.map((f) => `- ${f.q} ${f.a}`).join("\n");
+  writeFileSync("dist/llms.txt", `# Luiz Barros\n\n> Lead Product Designer & AI Engineer based in São Paulo, Brazil (UTC-3). 12+ years designing digital products in fintech, mobility, proptech and telecom, with a focus on design systems and design-to-code. Founder of OMN1 Design, a design-led product and engineering studio.\n\n## Pages\n- [Portfolio](${SITE}/): intro, selected work, principles and FAQ\n- [BikeItaú & Ifood App case study](${SITE}/work-itau): app redesign, multi-brand design system, MFA fraud prevention and a gamified bike rebalancing program at Tembici\n\n## Contact\n${MAIL ? `- Email: ${MAIL}\n` : ""}- LinkedIn: ${content.LINKS.linkedin}\n- Book a 30-minute call: ${content.LINKS.bookCall}\n\n## FAQ\n${faq}\n`);
+  if (!existsSync("dist/work-itau.html")) throw new Error("missing dist/work-itau.html");
+} finally {
+  await vite.close();
+}

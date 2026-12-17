@@ -108,7 +108,7 @@ export function Work({ excludeTo, bordered }: { excludeTo?: Route; bordered?: bo
           {items.map((c) => (
             <a className="card" key={c.n} aria-label={`${c.title.replace("\n", " ")} — ${c.meta}`}
               {...(c.to ? { href: hrefFor(c.to), onClick: linkTo(c.to) } : { href: "#work", onClick: (e: React.MouseEvent) => e.preventDefault() })}>
-              <img className="card__img" src={c.img} alt="" loading="lazy" />
+              <img className="card__img" src={c.img} alt={`${c.title.replace("\n", " ")} — project cover (${c.meta})`} loading="lazy" />
               <div className="card__label mono">
                 <div className="card__meta"><span>{c.n}</span><span>{c.meta}</span></div>
                 <p className="card__title">{c.title}</p>
@@ -158,7 +158,7 @@ export function Faq() {
       <div className="container block09__inner">
         <div className="block09__head">
           <Label name="faq" light />
-          <h2 className="title">Frequently<br />Asked Question</h2>
+          <h2 className="title">Frequently<br />Asked Questions</h2>
         </div>
         <div className="block09__body">
           <div className="faq">

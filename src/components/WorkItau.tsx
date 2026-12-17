@@ -83,7 +83,7 @@ export function WorkItau({ onContact }: { onContact: () => void }) {
       <section className="b1 dark" aria-label="BikeItaú & Ifood App">
         <Media id="hero" className="media--hero" />
         <div className="b1__card light">
-          <ButtonCTA appearance="solid" size="md" className="b1__back" onClick={() => navigate("/")}>
+          <ButtonCTA appearance="solid" size="md" className="b1__back" data-theme="dark" onClick={() => navigate("/")}>
             <ArrowLeft width={20} height={20} aria-hidden="true" />
             <span>BACK</span>
           </ButtonCTA>
@@ -179,7 +179,7 @@ export function WorkItau({ onContact }: { onContact: () => void }) {
           {ITAU.kpis.map((k, i) => (
             <div className={`b9__row${i % 2 ? " b9__row--flip" : ""}`} key={k.title}>
               <div className="b9__text">
-                <div className="b9__copy"><h3>{k.title}</h3><p>{ITAU.placeholderText}</p></div>
+                <div className="b9__copy"><h3>{k.title}</h3><p>{k.text}</p></div>
                 <KpiCard k={k} />
               </div>
               <Media id={k.media} />
