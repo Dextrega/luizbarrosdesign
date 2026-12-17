@@ -555,3 +555,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .rate__actions { flex-direction: column; width: 100%; } .rate__actions .cta { width: 100%; }
   .block07--bordered .block07__inner { min-height: 0; }
 }
+
+/* effect-glitch-pixeled (page transition, 100 ms) */
+.effect-glitch-pixeled { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483000; pointer-events: none; display: none; image-rendering: pixelated; }
+.fx-glitch #root { animation: fx-shake 100ms steps(1, end) both; }
+@keyframes fx-shake { 0% { transform: translate(-6px, 0); } 20% { transform: translate(8px, 1px); } 40% { transform: translate(-3px, -1px); } 60% { transform: translate(5px, 0); } 80% { transform: translate(-2px, 1px); } 100% { transform: none; } }
