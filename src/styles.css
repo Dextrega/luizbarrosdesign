@@ -396,3 +396,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .toast__link { padding: 0; border: 0; background: transparent; color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; }
 .toast__link:hover { text-decoration: underline; }
 .toast__x:focus-visible, .toast__link:focus-visible { outline: 2px solid #734bd2; outline-offset: 2px; }
+
+/* Phone field: calling-code selector (same popover language as the ComboBox) */
+.phone { position: relative; display: flex; align-items: stretch; min-height: 48px; box-sizing: border-box; background: var(--t-neutral-vsubtle); border: 1px solid var(--t-neutral-vsubtle); border-radius: 2px; transition: border-color 160ms; }
+.phone:hover { border-color: var(--t-neutral-subtle); }
+.phone:focus-within, .phone[data-open="true"] { border-color: #734bd2; box-shadow: 0 0 0 3px #734bd2; }
+.field[data-invalid="true"] .phone { border-color: #c45959; box-shadow: none; }
+.field .phone[data-open="true"] { border-color: #734bd2; box-shadow: 0 0 0 3px #734bd2; }
+.phone__dial { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px; border: 0; border-right: 1px solid var(--t-inv-subtle); background: transparent; color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; outline: none; }
+.phone__dial:focus-visible { background: var(--t-inv-vsubtle); }
+.phone__input { flex: 1; min-width: 0; padding: 13px 16px; border: 0; background: transparent; color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; outline: none; }
+.phone__input::placeholder { color: var(--t-inv-strong); }
+.phone__list { min-width: 100%; width: max-content; max-width: min(360px, 100%); }
+.phone__list li { display: flex; justify-content: space-between; gap: 16px; }
+.phone__code { color: var(--t-inv-strong); }

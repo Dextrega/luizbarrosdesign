@@ -16,11 +16,24 @@ const TOPICS = [
 ];
 const SOURCES = ["Linkedin", "Google", "Dribbble", "Referral (a colleague or friend)", "Instagram", "Event or talk", "Other"];
 const MAX = 300;
+/** International calling codes (ISO 3166 code · name · dial). Default: Brazil. */
+const COUNTRIES: { iso: string; name: string; dial: string }[] = [
+  { iso: "BR", name: "Brazil", dial: "55" }, { iso: "US", name: "United States", dial: "1" }, { iso: "CA", name: "Canada", dial: "1" },
+  { iso: "PT", name: "Portugal", dial: "351" }, { iso: "GB", name: "United Kingdom", dial: "44" }, { iso: "ES", name: "Spain", dial: "34" },
+  { iso: "FR", name: "France", dial: "33" }, { iso: "DE", name: "Germany", dial: "49" }, { iso: "IT", name: "Italy", dial: "39" },
+  { iso: "NL", name: "Netherlands", dial: "31" }, { iso: "IE", name: "Ireland", dial: "353" }, { iso: "CH", name: "Switzerland", dial: "41" },
+  { iso: "SE", name: "Sweden", dial: "46" }, { iso: "AR", name: "Argentina", dial: "54" }, { iso: "CL", name: "Chile", dial: "56" },
+  { iso: "CO", name: "Colombia", dial: "57" }, { iso: "MX", name: "Mexico", dial: "52" }, { iso: "PE", name: "Peru", dial: "51" },
+  { iso: "UY", name: "Uruguay", dial: "598" }, { iso: "AU", name: "Australia", dial: "61" }, { iso: "JP", name: "Japan", dial: "81" },
+  { iso: "KR", name: "South Korea", dial: "82" }, { iso: "CN", name: "China", dial: "86" }, { iso: "IN", name: "India", dial: "91" },
+  { iso: "SG", name: "Singapore", dial: "65" }, { iso: "AE", name: "United Arab Emirates", dial: "971" }, { iso: "ZA", name: "South Africa", dial: "27" },
+];
+const phoneDigits = (n: string) => n.replace(/\D/g, "");
 const REQUIRED_MSG = "This field is necessary.";
 
-type Values = { first: string; last: string; email: string; phone: string; topic: string; source: string; message: string };
-type Key = keyof Values;
-const EMPTY: Values = { first: "", last: "", email: "", phone: "", topic: "", source: "", message: "" };
+type Values = { dial: string; first: string; last: string; email: string; phone: string; topic: string; source: string; message: string };
+type Key = Exclude<keyof Values, "dial">;
+const EMPTY: Values = { dial: "BR", first: "", last: "", email: "", phone: "", topic: "", source: "", message: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function Help({ id, text }: { id: string; text?: string }) {
@@ -64,6 +77,70 @@ function TextField({ label, id, value, onChange, placeholder, type = "text", aut
       <label className="field__label" htmlFor={id}>{label}</label>
       <input id={id} className="field__control" type={type} value={value} placeholder={placeholder} autoComplete={autoComplete}
         inputMode={inputMode} aria-invalid={!!error} aria-describedby={`${id}-h`} onChange={(e) => onChange(e.target.value)} />
+      <Help id={`${id}-h`} text={error} />
+    </div>
+  );
+}
+
+function PhoneField({ label, id, dial, onDial, value, onChange, error }: {
+  label: string; id: string; dial: string; onDial: (iso: string) => void; value: string; onChange: (v: string) => void; error?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const wrap = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const listId = `${id}-list`;
+  const cur = COUNTRIES.find((c) => c.iso === dial) ?? COUNTRIES[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+  useEffect(() => { if (open) document.getElementById(`${id}-o${active}`)?.scrollIntoView({ block: "nearest" }); }, [open, active, id]);
+
+  const openList = () => { setActive(Math.max(0, COUNTRIES.indexOf(cur))); setOpen(true); };
+  const pick = (iso: string) => { onDial(iso); setOpen(false); btn.current?.focus(); };
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = COUNTRIES.length - 1;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return openList();
+      setActive((i) => (e.key === "ArrowDown" ? Math.min(last, i + 1) : Math.max(0, i - 1)));
+    } else if (e.key === "Home" && open) { e.preventDefault(); setActive(0); }
+    else if (e.key === "End" && open) { e.preventDefault(); setActive(last); }
+    else if ((e.key === "Enter" || e.key === " ") && open) { e.preventDefault(); pick(COUNTRIES[active].iso); }
+    else if (e.key === "Escape" && open) { e.preventDefault(); setOpen(false); }
+    else if (e.key === "Tab") setOpen(false);
+    else if (e.key.length === 1 && /\S/.test(e.key)) { // type-ahead by country name
+      const i = COUNTRIES.findIndex((c) => c.name.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (i >= 0) { if (!open) setOpen(true); setActive(i); }
+    }
+  };
+  const Chevron = open ? ChevronUp : ChevronDown;
+  return (
+    <div className="field" data-invalid={!!error} ref={wrap}>
+      <label className="field__label" htmlFor={`${id}-n`} id={`${id}-l`}>{label}</label>
+      <div className="phone" data-open={open}>
+        <button ref={btn} id={id} type="button" className="phone__dial" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
+          aria-label={`Country calling code, ${cur.name} +${cur.dial}`} aria-activedescendant={open ? `${id}-o${active}` : undefined}
+          onClick={() => (open ? setOpen(false) : openList())} onKeyDown={onKey}>
+          <span>{cur.iso} +{cur.dial}</span><Chevron width={16} height={16} />
+        </button>
+        <input id={`${id}-n`} className="phone__input" type="tel" inputMode="tel" autoComplete="tel-national" value={value} placeholder="(00) 00000-0000"
+          aria-invalid={!!error} aria-describedby={`${id}-h`} onChange={(e) => onChange(e.target.value)} />
+        {open && (
+          <ul id={listId} role="listbox" aria-label="Country calling code" className="combo__list phone__list">
+            {COUNTRIES.map((c, i) => (
+              <li key={c.iso} id={`${id}-o${i}`} role="option" aria-selected={c.iso === cur.iso} data-active={i === active}
+                onPointerDown={(e) => e.preventDefault()} onClick={() => pick(c.iso)} onMouseEnter={() => setActive(i)}>
+                <span>{c.name}</span><span className="phone__code">{c.iso} +{c.dial}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <Help id={`${id}-h`} text={error} />
     </div>
   );
@@ -148,6 +225,7 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
   if (tried) {
     (["first", "last", "email", "phone", "topic", "source", "message"] as Key[]).forEach((k) => { if (!v[k].trim()) errors[k] = REQUIRED_MSG; });
     if (!errors.email && !EMAIL_RE.test(v.email.trim())) errors.email = "Enter a valid e-mail.";
+    if (!errors.phone && (phoneDigits(v.phone).length < 6 || phoneDigits(v.phone).length > 14)) errors.phone = "Enter a valid phone number.";
   }
   const hasErrors = Object.keys(errors).length > 0;
 
@@ -181,12 +259,15 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
     e.preventDefault();
     if (phaseRef.current === "sending" || phaseRef.current === "success") return; // idempotent submit
     setTried(true);
-    const bad = (["first", "last", "email", "phone", "topic", "source", "message"] as Key[]).some((k) => !v[k].trim()) || !EMAIL_RE.test(v.email.trim());
+    const bad = (["first", "last", "email", "phone", "topic", "source", "message"] as Key[]).some((k) => !v[k].trim()) || !EMAIL_RE.test(v.email.trim())
+      || phoneDigits(v.phone).length < 6 || phoneDigits(v.phone).length > 14;
     if (bad) {
       requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
-    const payload = Object.fromEntries(Object.entries(v).map(([k, val]) => [k, val.trim()]));
+    const country = COUNTRIES.find((c) => c.iso === v.dial) ?? COUNTRIES[0];
+    const { dial: _d, ...rest } = v; void _d;
+    const payload = { ...Object.fromEntries(Object.entries(rest).map(([k, val]) => [k, val.trim()])), phone: `+${country.dial} ${v.phone.trim()}` };
     const hash = JSON.stringify(payload);
     if (keyRef.current.hash !== hash) keyRef.current = { hash, key: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}` };
     phaseRef.current = "sending"; setPhase("sending"); setToast(null);
@@ -219,7 +300,7 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
             <TextField label="First name" id={`${uid}f`} value={v.first} onChange={set("first")} placeholder="John" autoComplete="given-name" error={errors.first} />
             <TextField label="Last name" id={`${uid}l`} value={v.last} onChange={set("last")} placeholder="Doe" autoComplete="family-name" error={errors.last} />
             <TextField label="Your best e-mail" id={`${uid}e`} type="email" inputMode="email" value={v.email} onChange={set("email")} placeholder="user@mail.com" autoComplete="email" error={errors.email} />
-            <TextField label="Contact number" id={`${uid}p`} type="tel" inputMode="tel" value={v.phone} onChange={set("phone")} placeholder="+55 (00) 0000-0000" autoComplete="tel" error={errors.phone} />
+            <PhoneField label="Contact number" id={`${uid}p`} dial={v.dial} onDial={(iso) => setV((s) => ({ ...s, dial: iso }))} value={v.phone} onChange={set("phone")} error={errors.phone} />
             <ComboField label="What is it about?" id={`${uid}t1`} options={TOPICS} value={v.topic} onChange={set("topic")} error={errors.topic} />
             <ComboField label="How did you find me?" id={`${uid}s1`} options={SOURCES} value={v.source} onChange={set("source")} error={errors.source} />
             <div className="field field--wide" data-invalid={!!errors.message}>
