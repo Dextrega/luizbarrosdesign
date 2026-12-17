@@ -556,7 +556,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .block07--bordered .block07__inner { min-height: 0; }
 }
 
-/* effect-glitch-pixeled (page transition, 100 ms) */
+/* effect-glitch-pixeled (page transition, 200 ms) */
 .effect-glitch-pixeled { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483000; pointer-events: none; display: none; image-rendering: pixelated; }
-.fx-glitch #root { animation: fx-shake 100ms steps(1, end) both; }
+.fx-glitch #root { animation: fx-shake 200ms steps(1, end) both; }
 @keyframes fx-shake { 0% { transform: translate(-6px, 0); } 20% { transform: translate(8px, 1px); } 40% { transform: translate(-3px, -1px); } 60% { transform: translate(5px, 0); } 80% { transform: translate(-2px, 1px); } 100% { transform: none; } }
+
+/* footer e-mail: copy feedback */
+.footer__mail { position: relative; display: inline-flex; }
+.footer__copied { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 6px 10px; border-radius: 4px; background: #141414; color: #f0f0f0; font: 400 12px/1.2 "Geist Mono", monospace; pointer-events: none; animation: fx-copied 200ms ease-out both; }
+@keyframes fx-copied { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }

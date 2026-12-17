@@ -213,11 +213,29 @@ export function Footer() {
           </nav>
           <div className="footer__social">
             {([["LinkedIn", LINKS.linkedin, "linkedin"], ["Email", LINKS.email, "mail"], ["WhatsApp", LINKS.whatsapp, "whatsapp"], ["Instagram", LINKS.instagram, "instagram"]] as const).map(([n, href, f]) => (
+              n === "Email" ? <EmailLink key={n} href={href} icon={f} /> :
               <a className="iconbtn" key={n} href={href} aria-label={n} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"><img src={`icons/${f}.svg`} alt="" width={20} height={20} /></a>
             ))}
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Footer e-mail: keeps the mailto: link (opens the default mail app) and also copies the address, so it still works when no mail client is set up. */
+function EmailLink({ href, icon }: { href: string; icon: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const address = href.startsWith("mailto:") ? href.slice(7) : "";
+  const onClick = () => {
+    if (!address) return;
+    try { void navigator.clipboard?.writeText(address).then(() => { setCopied(true); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 2200); }, () => {}); } catch { /* clipboard unavailable */ }
+  };
+  return (
+    <span className="footer__mail">
+      <a className="iconbtn" href={href} aria-label="Email" onClick={onClick}><img src={`icons/${icon}.svg`} alt="" width={20} height={20} /></a>
+      {copied && <span className="footer__copied" role="status">Email copied</span>}
+    </span>
   );
 }

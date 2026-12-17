@@ -1,12 +1,12 @@
 /**
- * effect-glitch-pixeled — page transition (100 ms) inspired by the glitch in the hero video:
- * macro-block pixelation + horizontal slice streaks with a cyan/magenta channel split.
- * Cover (0→50 ms): random blocks fill the viewport. At 50 ms the route is swapped. Reveal (50→100 ms): blocks clear.
+ * effect-glitch-pixeled — page transition (200 ms, monochrome) inspired by the glitch in the hero video:
+ * macro-block pixelation + horizontal slice streaks with a light/dark channel split (strictly black & white, no colour).
+ * Cover (first half): random blocks fill the viewport. At the midpoint the route is swapped. Reveal (second half): blocks clear.
  * Pure canvas + rAF, no dependencies. The overlay never blocks input (pointer-events: none).
  */
-export const GLITCH_MS = 100;
+export const GLITCH_MS = 200;
 
-const PALETTE: [string, number][] = [["#000000", 38], ["#1c1c1c", 20], ["#3a3a3a", 10], ["#8a8a8a", 6], ["#734bd2", 14], ["#f0f0f0", 12]];
+const PALETTE: [string, number][] = [["#000000", 40], ["#1c1c1c", 20], ["#3a3a3a", 12], ["#8a8a8a", 10], ["#f0f0f0", 18]];
 const pick = (r: number) => { let t = r * 100; for (const [c, w] of PALETTE) { if ((t -= w) < 0) return c; } return PALETTE[0][0]; };
 
 let canvas: HTMLCanvasElement | null = null;
@@ -34,8 +34,8 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, cover: number
   for (let i = 0; i < bars; i++) {
     const rnd = (k: number) => { const x = Math.sin((i + 1) * 12.9898 + seed * 78.233 + k * 4.1414) * 43758.5453; return x - Math.floor(x); };
     const bh = 4 + Math.floor(rnd(1) * 28), y = Math.floor(rnd(2) * (h - bh)), dx = (rnd(3) - 0.5) * w * 0.35 * (0.4 + cover);
-    ctx.fillStyle = "rgba(0,229,255,.55)"; ctx.fillRect(dx, y, w, bh);
-    ctx.fillStyle = "rgba(255,45,120,.5)"; ctx.fillRect(-dx * 0.6, y + 2, w, Math.max(2, bh - 2));
+    ctx.fillStyle = "rgba(240,240,240,.55)"; ctx.fillRect(dx, y, w, bh);
+    ctx.fillStyle = "rgba(40,40,40,.6)"; ctx.fillRect(-dx * 0.6, y + 2, w, Math.max(2, bh - 2));
   }
   ctx.globalCompositeOperation = "source-over";
 }
