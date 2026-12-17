@@ -135,7 +135,7 @@ export function Chat() {
       <div className="container block08__inner">
         <div className="chat" ref={ref} data-seen={seen}>
           <div className="chat__frame">
-            <img className="chat__img" src="img/img2.jpg" alt="Luiz Barros reading a message on his phone" data-parallax="0.09" data-parallax-max="50" />
+            <img className="chat__img" src="img/img2.jpg" alt="Luiz Barros reading a message on his phone" data-parallax="0.09" data-parallax-max="26" />
           </div>
           <div className="msg msg--in">
             <p>Hey man! I pushed a fix to prod—kind of a "Marcos Design" special, hehe. You can take a look and tweak it later, right? 🫣</p>
