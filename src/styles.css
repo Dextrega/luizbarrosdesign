@@ -317,30 +317,30 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .contact__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-md); }
 .contact__headtext { display: flex; flex-direction: column; gap: var(--sp-md); }
 .contact__title { margin: 0; color: var(--t-on-vstrong); }
-.contact__lead { margin: 0; max-width: 560px; }
+.contact__lead { margin: 0; white-space: nowrap; }
 .contact__close { flex: none; }
-.contact__body { flex: 1; display: flex; gap: var(--sp-xl, 64px); align-items: stretch; }
+.contact__body { flex: none; display: flex; gap: var(--sp-xl, 64px); align-items: stretch; }
 .contact__aside { flex: none; width: 400px; display: flex; flex-direction: column; }
-.contact__photo { flex: 1; min-height: 240px; overflow: hidden; }
-.contact__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.contact__photo { flex: 1; min-height: 240px; overflow: hidden; position: relative; }
+.contact__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } /* CardImg height = form height */
 .contact__quote { margin: 0; background: var(--t-neutral-vsubtle); padding: var(--sp-lg); }
 .contact__quote blockquote { margin: 0; }
 .contact__form { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-md); row-gap: var(--sp-sm, 16px); align-content: start; }
-.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; position: relative; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 88px; position: relative; } /* DS TextInput / ComboBox / CommentInput: min-height 88 (label 16 + 4 + control 48 + 4 + helper 16) */
 .field--wide { grid-column: 1 / -1; }
 .field__label { font-size: 12px; line-height: 16px; color: var(--t-inv-strong); }
-.field__control { width: 100%; box-sizing: border-box; min-height: 48px; padding: 14px 16px; border: 1px solid var(--t-neutral-vsubtle); border-radius: 2px; background: var(--t-neutral-vsubtle); color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; text-align: left; outline: none; transition: border-color 160ms; }
+.field__control { width: 100%; box-sizing: border-box; min-height: 48px; padding: 13px 16px; border: 1px solid var(--t-neutral-vsubtle); border-radius: 2px; background: var(--t-neutral-vsubtle); color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; text-align: left; outline: none; transition: border-color 160ms; }
 .field__control::placeholder, .combo__ph { color: var(--t-inv-strong); }
 .field__control:hover { border-color: var(--t-neutral-subtle); }
 .field__control:focus-visible, .combo[data-open="true"] .field__control { border-color: #734bd2; box-shadow: 0 0 0 3px #734bd2; }
 .field[data-invalid="true"] .field__control { border-color: #c45959; box-shadow: none; }
-.field__area { resize: vertical; min-height: 120px; display: block; }
-.field__help { font-size: 12px; line-height: 16px; color: #c45959; }
-.field__foot { display: flex; justify-content: space-between; gap: 8px; }
+.field__area { resize: vertical; min-height: 88px; display: block; }
+.field__help { display: block; min-height: 16px; font-size: 12px; line-height: 16px; color: #c45959; }
+.field__foot { display: flex; justify-content: space-between; gap: 8px; min-height: 16px; }
 .field__count { margin-left: auto; font-size: 12px; line-height: 16px; color: var(--t-inv-strong); }
 .combo { position: relative; }
 .combo__btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; padding-right: 48px; }
-.combo__btn > svg { position: absolute; right: 14px; top: 14px; color: var(--t-on-vstrong); }
+.combo__btn > svg { position: absolute; right: 14px; top: 13px; color: var(--t-on-vstrong); }
 .combo__clear { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; color: var(--t-inv-vstrong); cursor: pointer; }
 .combo__clear:hover { color: var(--t-on-vstrong); }
 .combo__clear:focus-visible { outline: 2px solid #734bd2; }
@@ -351,7 +351,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .contact__actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-md); margin-top: var(--sp-sm, 16px); }
 .contact__actions .cta { width: 100%; }
 .cta[data-pressed="true"] { background: var(--t-neutral-medium); color: var(--t-on-vstrong); }
-.contact__status { grid-column: 1 / -1; margin: 0; min-height: 24px; font-size: 14px; line-height: 20px; color: var(--t-neutral-strong); }
 @media (max-width: 1100px) {
   .contact__aside { width: 300px; } .contact__body { gap: var(--sp-lg); }
 }
@@ -359,12 +358,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .contact__inner { padding-block: var(--sp-lg); gap: var(--sp-lg); }
   .contact__head { flex-direction: column-reverse; align-items: stretch; gap: var(--sp-md); }
   .contact__close { align-self: flex-end; }
+  .contact__lead { white-space: normal; }
   .contact__title { font-size: 36px; line-height: 40px; letter-spacing: -0.72px; }
   .contact__body { flex-direction: column; gap: var(--sp-lg); }
   .contact__aside { width: 100%; flex-direction: column; }
   .contact__photo { flex: none; height: 240px; min-height: 0; }
+  .toast { top: 16px; right: 16px; left: 16px; width: auto; }
   .contact__quote { padding: var(--sp-md); }
   .contact__form { grid-template-columns: minmax(0, 1fr); }
   .contact__actions { grid-template-columns: minmax(0, 1fr); gap: var(--sp-sm, 16px); }
 }
 .field .combo[data-open="true"] .field__control { border-color: #734bd2; box-shadow: 0 0 0 3px #734bd2; }
+
+.contact__fields { display: contents; border: 0; padding: 0; margin: 0; min-width: 0; }
+/* DS TextInput · State=AutoCompleted (6:10023): information/verysubtle fill + neutral/strong stroke */
+.field__control:-webkit-autofill, .field__control:-webkit-autofill:hover, .field__control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--t-on-vstrong); caret-color: var(--t-on-vstrong); -webkit-box-shadow: 0 0 0 100px var(--ac-bg) inset; border-color: var(--t-neutral-strong); transition: background-color 99999s;
+}
+.field__control:autofill { background: var(--ac-bg); color: var(--t-on-vstrong); border-color: var(--t-neutral-strong); }
+.contact { --ac-bg: #0d2231; } /* dark-theme equivalent of #edf7fc (information/verysubtle) */
+.cta:disabled { cursor: not-allowed; }
+.cta--neutral.cta--outlined:disabled { color: var(--t-inv-medium); outline-color: var(--t-inv-vsubtle); background: transparent; }
+.cta--neutral.cta--solid:disabled { background: var(--t-neutral-medium); color: var(--t-inv-strong); }
+.cta.cta--success, .cta.cta--success:disabled { background: #4caf50; color: #141414; cursor: default; }
+/* Toast (DS 249:1109 success · 249:1273 danger) */
+.toast { position: fixed; z-index: 950; top: 48px; right: 48px; width: 312px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid; border-radius: 4px; box-shadow: 0 4px 6px #0000000f, 0 8px 8px #00000033; animation: toast-in 300ms ease-out both; }
+@keyframes toast-in { from { opacity: 0; transform: translate(48px, -48px); } to { opacity: 1; transform: none; } }
+.toast--success { background: #09200b; border-color: #123f16; --tc: #c8e6c9; }
+.toast--error { background: #2d1010; border-color: #5a2020; --tc: #efd2d2; }
+.toast__row { display: flex; gap: 8px; align-items: flex-start; }
+.toast__icon { flex: none; color: var(--tc); }
+.toast__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.toast__title { margin: 0; font-size: 16px; line-height: 24px; color: var(--tc); }
+.toast__text { margin: 0; font-size: 12px; line-height: 16px; color: #ffffffa3; }
+.toast__x { flex: none; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--t-on-vstrong); cursor: pointer; }
+.toast__foot { display: flex; justify-content: flex-end; }
+.toast__link { padding: 0; border: 0; background: transparent; color: var(--t-on-vstrong); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; }
+.toast__link:hover { text-decoration: underline; }
+.toast__x:focus-visible, .toast__link:focus-visible { outline: 2px solid #734bd2; outline-offset: 2px; }

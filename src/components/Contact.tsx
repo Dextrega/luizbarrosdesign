@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { LINKS } from "../content";
+import { sendContact } from "../lib/sendContact";
 import { ButtonCTA } from "./ButtonCTA";
-import { ChevronDown, ChevronUp, XCircle } from "./Icons";
-import { go } from "./Header";
+import { AlertCircle, Check, CheckCircle, ChevronDown, ChevronUp, XCircle, XMark } from "./Icons";
 
 /** Contact overlay (Figma 213:3213 default · 248:10108 required · 248:11054 filled · 248:10598 comboboxes). */
 const TOPICS = [
@@ -27,6 +27,34 @@ function Help({ id, text }: { id: string; text?: string }) {
   return <span id={id} className="field__help" role={text ? "alert" : undefined}>{text ?? ""}</span>;
 }
 
+const DISMISS_MS = 3200;
+type Phase = "idle" | "sending" | "success" | "error";
+type ToastData = { kind: "success" | "error"; title: string; text: string; action: string };
+const TOASTS: Record<"success" | "error", ToastData> = {
+  success: { kind: "success", title: "Your message has been sent successfully", text: "If it\u2019s urgent or interesting, please get in touch with me via LinkedIn or WhatsApp.", action: "Dismiss" },
+  error: { kind: "error", title: "Hm... it looks like something went wrong here", text: "I\u2019m sorry! That was my mistake. Could you please try sending it again, or maybe try again later?", action: "Alright! I understand." },
+};
+
+/** Toast (DS Toast · Success 249:1109 / Danger 249:1273): enters easeout-move-from-topright 300ms. */
+function Toast({ data, onDismiss }: { data: ToastData; onDismiss: () => void }) {
+  const Icon = data.kind === "success" ? CheckCircle : AlertCircle;
+  useEffect(() => {
+    if (data.kind !== "success") return; // errors stay until dismissed so they can be read
+    const t = setTimeout(onDismiss, DISMISS_MS);
+    return () => clearTimeout(t);
+  }, [data, onDismiss]);
+  return (
+    <div className={`toast toast--${data.kind}`} role={data.kind === "error" ? "alert" : "status"} aria-live={data.kind === "error" ? "assertive" : "polite"}>
+      <div className="toast__row">
+        <Icon width={20} height={20} className="toast__icon" />
+        <div className="toast__content"><p className="toast__title">{data.title}</p><p className="toast__text">{data.text}</p></div>
+        <button type="button" className="toast__x" aria-label="Dismiss notification" onClick={onDismiss}><XMark width={12} height={12} /></button>
+      </div>
+      <div className="toast__foot"><button type="button" className="toast__link" onClick={onDismiss}>{data.action}</button></div>
+    </div>
+  );
+}
+
 function TextField({ label, id, value, onChange, placeholder, type = "text", autoComplete, error, inputMode }: {
   label: string; id: string; value: string; onChange: (v: string) => void; placeholder: string;
   type?: string; autoComplete?: string; error?: string; inputMode?: "tel" | "email";
@@ -36,7 +64,7 @@ function TextField({ label, id, value, onChange, placeholder, type = "text", aut
       <label className="field__label" htmlFor={id}>{label}</label>
       <input id={id} className="field__control" type={type} value={value} placeholder={placeholder} autoComplete={autoComplete}
         inputMode={inputMode} aria-invalid={!!error} aria-describedby={`${id}-h`} onChange={(e) => onChange(e.target.value)} />
-      {error && <Help id={`${id}-h`} text={error} />}
+      <Help id={`${id}-h`} text={error} />
     </div>
   );
 }
@@ -100,7 +128,7 @@ function ComboField({ label, id, options, value, onChange, error }: {
           </ul>
         )}
       </div>
-      {error && <Help id={`${id}-h`} text={error} />}
+      <Help id={`${id}-h`} text={error} />
     </div>
   );
 }
@@ -109,7 +137,10 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
   const uid = useId().replace(/:/g, "");
   const [v, setV] = useState<Values>(EMPTY);
   const [tried, setTried] = useState(false);
-  const [status, setStatus] = useState("");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [toast, setToast] = useState<ToastData | null>(null);
+  const phaseRef = useRef<Phase>("idle"); // synchronous guard against double submits
+  const keyRef = useRef({ key: "", hash: "" }); // idempotency key: the same payload always reuses the same key
   const root = useRef<HTMLDivElement>(null);
   const set = (k: Key) => (val: string) => setV((s) => ({ ...s, [k]: val }));
 
@@ -142,26 +173,30 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; opener?.focus?.({ preventScroll: true }); };
   }, [onClose, openerRef]);
 
-  const submit = (e: FormEvent) => {
+  const dismissToast = useCallback(() => setToast(null), []);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (phaseRef.current === "sending" || phaseRef.current === "success") return; // idempotent submit
     setTried(true);
     const bad = (["first", "last", "email", "phone", "topic", "source", "message"] as Key[]).some((k) => !v[k].trim()) || !EMAIL_RE.test(v.email.trim());
     if (bad) {
-      setStatus("");
       requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
-    if (LINKS.email.startsWith("mailto:")) {
-      const body = `${v.message}\n\n— ${v.first} ${v.last}\n${v.email} · ${v.phone}\nAbout: ${v.topic}\nFound me via: ${v.source}`;
-      window.location.href = `${LINKS.email}?subject=${encodeURIComponent(`[Portfolio] ${v.topic}`)}&body=${encodeURIComponent(body)}`;
-      setStatus("Opening your e-mail app with the message ready to send.");
-    } else {
-      setStatus("The contact form is not connected to an inbox yet. Please use \"Book a 30 min call\" for now.");
+    const payload = Object.fromEntries(Object.entries(v).map(([k, val]) => [k, val.trim()]));
+    const hash = JSON.stringify(payload);
+    if (keyRef.current.hash !== hash) keyRef.current = { hash, key: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}` };
+    phaseRef.current = "sending"; setPhase("sending"); setToast(null);
+    try {
+      await sendContact(payload, keyRef.current.key);
+      phaseRef.current = "success"; setPhase("success"); setToast(TOASTS.success);
+      closeTimer.current = setTimeout(onClose, DISMISS_MS); // overlay closes 3200ms after success
+    } catch {
+      phaseRef.current = "error"; setPhase("error"); setToast(TOASTS.error);
     }
-  };
-
-  const onBook = (e: React.MouseEvent) => {
-    if (LINKS.bookCall.startsWith("#")) { onClose(); setTimeout(() => go(LINKS.bookCall.slice(1))(e), 0); }
   };
 
   return (
@@ -179,7 +214,8 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
             <div className="contact__photo"><img src="img/contact.jpg" alt="" /></div>
             <figure className="contact__quote"><blockquote>Design is intelligence made visible.</blockquote></figure>
           </aside>
-          <form className="contact__form" onSubmit={submit} noValidate>
+          <form className="contact__form" onSubmit={submit} noValidate aria-busy={phase === "sending"}>
+            <fieldset className="contact__fields" disabled={phase === "sending" || phase === "success"}>
             <TextField label="First name" id={`${uid}f`} value={v.first} onChange={set("first")} placeholder="John" autoComplete="given-name" error={errors.first} />
             <TextField label="Last name" id={`${uid}l`} value={v.last} onChange={set("last")} placeholder="Doe" autoComplete="family-name" error={errors.last} />
             <TextField label="Your best e-mail" id={`${uid}e`} type="email" inputMode="email" value={v.email} onChange={set("email")} placeholder="user@mail.com" autoComplete="email" error={errors.email} />
@@ -188,21 +224,29 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
             <ComboField label="How did you find me?" id={`${uid}s1`} options={SOURCES} value={v.source} onChange={set("source")} error={errors.source} />
             <div className="field field--wide" data-invalid={!!errors.message}>
               <label className="field__label" htmlFor={`${uid}m`}>Now tell me everything</label>
-              <textarea id={`${uid}m`} className="field__control field__area" rows={5} maxLength={MAX} value={v.message} placeholder="Describe"
+              <textarea id={`${uid}m`} className="field__control field__area" rows={3} maxLength={MAX} value={v.message} placeholder="Describe"
                 aria-invalid={!!errors.message} aria-describedby={`${uid}m-h`} onChange={(e) => set("message")(e.target.value)} />
               <div className="field__foot">
                 {errors.message ? <Help id={`${uid}m-h`} text={errors.message} /> : <span id={`${uid}m-h`} />}
                 <span className="field__count" aria-live="off">{v.message.length}/{MAX}</span>
               </div>
             </div>
+            </fieldset>
             <div className="contact__actions">
-              <ButtonCTA appearance="outlined" href={LINKS.bookCall} onClick={onBook}>BOOK A 30 MIN CALL</ButtonCTA>
-              <button type="submit" className="cta cta--md cta--neutral cta--solid" data-ds="ButtonCTA" data-pressed={hasErrors}><span>SEND MESSAGE</span></button>
+              {phase === "sending" || phase === "success" ? (
+                <button type="button" className="cta cta--md cta--neutral cta--outlined" data-ds="ButtonCTA" disabled><span>BOOK A 30 MIN CALL</span></button>
+              ) : (
+                <ButtonCTA appearance="outlined" href={LINKS.bookCall} target="_blank" rel="noopener noreferrer">BOOK A 30 MIN CALL</ButtonCTA>
+              )}
+              <button type="submit" className={`cta cta--md cta--neutral cta--solid${phase === "success" ? " cta--success" : ""}`} data-ds="ButtonCTA"
+                data-pressed={hasErrors && phase === "idle"} disabled={phase === "sending" || phase === "success"} aria-label={phase === "success" ? "Message sent" : undefined}>
+                {phase === "success" ? <Check width={20} height={20} /> : <span>{phase === "sending" ? "SENDING..." : "SEND MESSAGE"}</span>}
+              </button>
             </div>
-            <p className="contact__status" role="status" aria-live="polite">{status}</p>
-          </form>
+                      </form>
         </div>
       </div>
+      {toast && <Toast data={toast} onDismiss={dismissToast} />}
     </div>
   );
 }

@@ -182,7 +182,7 @@ export function Faq() {
               <figcaption className="mono caption">— Thiago, Sr Product Designer @tembici</figcaption>
             </figure>
             <div className="contacts">
-              <ButtonCTA appearance="solid" href={LINKS.bookCall}>BOOK A 30 MIN CALL</ButtonCTA>
+              <ButtonCTA appearance="solid" href={LINKS.bookCall} target="_blank" rel="noopener noreferrer">BOOK A 30 MIN CALL</ButtonCTA>
               <ButtonCTA appearance="ghost" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">&lt; linkedin.com/in/luizbarrosdesign /&gt;</ButtonCTA>
               <ButtonCTA appearance="ghost" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">&lt; wa.me/+5511945835876 /&gt;</ButtonCTA>
             </div>

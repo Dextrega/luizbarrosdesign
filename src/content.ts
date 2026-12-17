@@ -14,7 +14,7 @@ const CONTACT: string = (import.meta.env?.VITE_CONTACT_EMAIL as string | undefin
 export const LINKS = {
   cv: "https://docs.google.com/document/d/11AhyhoU7gAiNdE0H6hRfZu4Og_mCjFr-64izDZrxLC4/edit?usp=drive_link",
   vicore: "https://vicore.com.br/",
-  bookCall: "#faq", // TODO: scheduling link
+  bookCall: "https://calendar.app.google/9DsTAfi87chX7Wcq9", // Google Calendar booking page
   linkedin: "https://linkedin.com/in/luizbarrosdesign",
   email: CONTACT ? `mailto:${CONTACT}` : "#", // set VITE_CONTACT_EMAIL at build time (or edit CONTACT below)
   whatsapp: "https://wa.me/5511945835876",
