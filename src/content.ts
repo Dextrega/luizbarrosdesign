@@ -67,11 +67,11 @@ export const MARQUEE_ROWS = [
 
 /** Labels from Figma Block07 (hidden Label frames 207:3179 / 180:496 / 207:3185 / 207:3191 / 207:3199). */
 /** `to` = internal route of the case study page (only BikeItaú has one so far). */
-export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" }[] = [
-  { n: ".01", meta: "@vicorebr / 2026", title: "Vicore Telemedicine & Weightloss", img: "img/work-vicore.jpg" },
-  { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.jpg" },
+export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" | "/work-vicore" }[] = [
+  { n: ".01", meta: "@vicorebr / 2026", title: "Vicore Telemedicine & Weightloss", img: "img/work-vicore.jpg", to: "/work-vicore" },
+  { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.webp" },
   { n: ".03", meta: "@alelo / 2025", title: "MeuAlelo Platform\n& RangoDS", img: "img/work-alelo.webp" },
-  { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.jpg" },
+  { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.webp" },
   { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },
 ];
 
@@ -107,7 +107,21 @@ export const ITAU_MEDIA: Record<string, { src: string; alt?: string; poster?: st
   img11: { src: "media/itau/img11.jpg", ar: "1128/960", alt: "App map with a +50 points notification and station availability markers" },
 };
 
-export const ITAU = {
+export type InsightIcon = "unlock" | "parking" | "shield" | "question" | "gift" | "users" | "messages" | "search" | "whatsapp";
+export interface CaseStudy {
+  slug: string; likeBase: number; title: string; meta: string; subtitle: string;
+  context: readonly string[]; scope: readonly (readonly [string, string])[];
+  whatIf: { lead: string; em: string };
+  challenge: readonly string[]; tools: string; activities: string;
+  insights: readonly { icon: InsightIcon; title: string; text: string }[]; insightsNote: string;
+  /** Optional second gallery (Block03 of the Vicore frame): headline, supporting lines and the img08–img11 slots. */
+  gallery2?: { title: string; lines: readonly string[] };
+  solutionTitle: string;
+  kpis: readonly { title: string; text: string; media: string; from: number; to: number; unit: string; dec?: number; label: string; badge: string; caption: string }[];
+  rating: { title: string; text: string };
+}
+
+export const ITAU: CaseStudy = {
   slug: "work-itau",
   likeBase: 247,
   title: "BikeItaú & Ifood App",
@@ -122,7 +136,7 @@ export const ITAU = {
     ["Kickoff of the tembici Design System", "Multi-brand foundation to provide scalability, consistency, and adaptability for new features"],
     ["MFA Authentication (SafetyMails + Truora)", "Enhanced fraud prevention: real-time email validation (blocking temporary, duplicate, and fake email addresses) and a second factor through bureau data checks"],
     ["Rebalancing + Mão na Roda", "Encourage users to return bikes to stations with low availability through gamification (points, challenges, and coupons from benefits partners)"],
-  ] as const,
+  ],
   whatIf: { lead: "Transforming mobility in the country’s busiest city into something ", em: "simple, easy, and enjoyable." },
   challenge: [
     "Map the end-to-end operation using a consumer journey map and service blueprint",
@@ -144,7 +158,7 @@ export const ITAU = {
     { icon: "shield", title: "Fraud was concentrated in registration", text: "A significant share of suspicious new accounts (~9%) used disposable or duplicate email addresses to exploit promotions and free first rides." },
     { icon: "question", title: "Users did not know why they should return bikes to a different station", text: "Without an explanation, the rebalancing request felt like an imposition rather than a benefit." },
     { icon: "gift", title: "Tangible rewards outperformed abstract ones", text: "In testing, coupons from partners generated more interest than points without a clear purpose." },
-  ] as const,
+  ],
   insightsNote: "Combining interviews (n = 18*), data analysis (DBeaver + Power BI), Hotjar recordings, and Maze tests.",
   solutionTitle: "From design to solution",
     kpis: [
@@ -152,6 +166,77 @@ export const ITAU = {
     { title: "Acquisition, onboarding, and recovery", text: "Registration was rebuilt to fight fraud without adding friction: real-time email validation and a second factor through bureau data checks, inside clearer acquisition, onboarding, and recovery journeys.", media: "img09", from: 31, to: 35, unit: "%", label: "Conversion Rate", badge: "+12.9%", caption: "Acquisition funnel—from the start of registration to successful purchase." },
     { title: "Rebalancing and the Mão na Roda Program", text: "A gamified program with points, challenges, and coupons from benefits partners invites users to return bikes to stations with low availability. The metric shows how many users opted in.", media: "img10", from: 0, to: 11, unit: "%", label: "Opt-in / Adoption Rate", badge: "+11 p.p.", caption: "Users who opted into the program." },
     { title: "Product and operational results", text: "With the new flows and the rebalancing program working together, bikes became easier to find where they are needed most. Availability is measured at critical stations during peak hours.", media: "img11", from: 68, to: 77, unit: "%", label: "Availability", badge: "+13.2%", caption: "Critical stations during peak hours (7:00 to 10:00 and 17:00 to 20:00)." },
-  ] as const,
+  ],
+  rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
+};
+
+/** Case study: Vicore Telemedicine (Figma 299:1039). Copy follows the Figma frame; KPI paragraphs are written for the page. */
+export const VICORE_MEDIA: typeof ITAU_MEDIA = {
+  hero: { src: "media/vicore/hero.jpg", ar: "2/1", alt: "Man in a green T-shirt sitting in a gym holding a smartphone, wearing wireless earbuds" },
+  img01: { src: "media/vicore/img01.jpg", ar: "1760/800", alt: "Vicore screening questionnaire and patient dashboard floating above a laptop showing the sign-in screen" },
+  img02: { src: "media/vicore/img02.jpg", ar: "656/800", alt: "Woman laughing while looking at her phone, sitting on stone steps in a sunlit square" },
+  img03: { src: "media/vicore/img03.jpg", ar: "656/800", alt: "Vicore app dashboard on a phone showing the patient profile, weight chart and treatment journey" },
+  img04: { src: "media/vicore/img04.jpg", ar: "1808/856", alt: "Vicore dashboard with the appointment scheduling dialog open on a day and time grid" },
+  img05: { src: "media/vicore/img05.jpg", ar: "2/1", alt: "Woman taking notes on a sofa next to a laptop showing the Vicore dashboard" },
+  img06: { src: "media/vicore/img06.jpg", ar: "1600/1280", alt: "Vicore landing pages: telemedicine for companies, hero with a doctor on a call and benefits section" },
+  img07: { src: "media/vicore/img07.jpg", ar: "816/1280", alt: "WhatsApp conversation with Vivian, Vicore’s virtual assistant, asking the patient to accept the terms" },
+  img08: { src: "media/vicore/img08.jpg", ar: "2448/1120", alt: "Three phones on a wooden table showing Vicore sign-up, dashboard and medication preference screens" },
+  img09: { src: "media/vicore/img09.jpg", ar: "1208/960", alt: "Screening question about previous surgeries with a checked “none of the options” answer" },
+  img10: { src: "media/vicore/img10.jpg", ar: "1208/960", alt: "Vicore onboarding screens: eligibility check, personal details and medication preference" },
+  img11: { src: "media/vicore/img11.jpg", ar: "2448/1120", alt: "Vicore nutrition area with recipe cards, meal tabs and a panel about common eating mistakes" },
+  img12: { src: "media/vicore/img12.jpg", ar: "1128/960", alt: "Vicore B2B landing page with the headline “Telemedicine for your company”" },
+  img13: { src: "media/vicore/img13.jpg", ar: "1128/960", alt: "Vicore patient dashboard with active treatment, responsible doctor, treatment journey and lab exams" },
+  img14: { src: "media/vicore/img14.jpg", ar: "1128/960", alt: "WhatsApp rating flow and in-app appointment rating sheet" },
+  img15: { src: "media/vicore/img15.jpg", ar: "1128/960", alt: "Scheduling dialog with appointment notifications and a link to join the teleconsultation" },
+};
+
+export const VICORE: CaseStudy = {
+  slug: "work-vicore",
+  likeBase: 247,
+  title: "Vicore Telemedicine",
+  meta: "@Vicorebr  /  2026",
+  subtitle: "How lean landing pages, apps, and a tightly integrated design system helped Vicore scale access to telemedicine for companies and patients, with higher screening conversion and stronger follow-up adherence.",
+  context: [
+    "I worked as Lead Product Designer across Vicore’s products and subproducts. Vicore is a telemedicine company that offers a complete journey encompassing screening, specialized care, prescriptions, and medical follow-up. Its initial focus is on weight-loss services (Weightloss) and teleconsultations, with growing integration with other services.",
+    "The business model is B2B2C: Vicore sells to companies, which provide access to beneficiaries, while also serving patients directly. This required designing for three audiences simultaneously: decision-makers (HR/finance), beneficiaries, and patients. My role covered craft (building), design ops (maintenance), and growth (optimization), in direct collaboration with engineering, operations, and business.",
+  ],
+  scope: [
+    ["Vicore B2C and B2B landing pages", "Separate pages for each audience, with trust signals above the fold, tailored language and CTAs, focused on screening conversion and lead generation."],
+    ["Vicore Weightloss and Telemedicine App", "Android apps with step-by-step screening, scheduling, prescriptions, and a timeline of next steps for patients and beneficiaries."],
+    ["Vicore Design System", "A lean, token-driven foundation versioned alongside the code to provide consistency and speed with a team of only four people."],
+    ["Data Analysis and Growth Design", "Cross-referencing interviews, usability tests, funnels, and replays to identify drop-off points and prioritize improvements. A recurring cycle of hypotheses, experiments, and analysis focused on screening, activation, and retention, aligned with business OKRs and KPIs."],
+  ],
+  whatIf: { lead: "What if I told you that you no longer have to go through the weight-loss process alone? ", em: "And it’s all 100% online." },
+  challenge: [
+    "Take direct responsibility for digital product development",
+    "Define and track key performance indicators (OKRs & KPIs)",
+    "Test the experience and identify improvements to the user journey",
+    "Reduce drop-off during clinical screening without compromising the quality of the information collected",
+    "Build trust in a sensitive healthcare service before payment",
+    "Make complex UI decisions to improve usability, interface design, and accessibility",
+    "Implement the Design System in a repository shared with engineering",
+    "Support strategic planning and product team management",
+    "Align deliverables with engineering, operations, and business",
+  ],
+  tools: "Figma, PostHog, Google Analytics, Jira, Notion, Google Meet, Slack, Claude Design, ChatGPT, WhatsApp Flow.",
+  activities: "Android App, Landing Pages, Design System, user interviews, usability testing, personas, Design Studio, Consumer Journey Map, Service Blueprint, Product Discovery, Data Analysis, OKRs & KPI Review.",
+  insights: [
+    { icon: "users", title: "The lengthy screening process was the biggest drop-off point", text: "~4 out of 10* users dropped off during the clinical questions without understanding why each piece of information was needed." },
+    { icon: "messages", title: "Trust came before conversion", text: "Skepticism was high for Weightloss. Users wanted to see who the doctor was, how prescriptions worked, and how much it cost before getting started." },
+    { icon: "search", title: "B2B decision-makers and beneficiaries had different questions", text: "HR wanted clarity on cost and adoption. Beneficiaries simply wanted to know whether they were eligible and how to use the service." },
+    { icon: "whatsapp", title: "WhatsApp was the natural follow-up channel", text: "Patients responded faster there than in the app. App login and notifications created friction when they returned." },
+  ],
+  insightsNote: "Combining interviews (n = 14*), funnels and session replays in PostHog, Google Analytics data, and usability testing.",
+  gallery2: {
+    title: "From initial screening to the specialist. From check-in to dietary routine. From weight loss to a dream fulfilled.",
+    lines: ["You have the same doctor throughout your journey, with an individualized care plan and ongoing monitoring,", "tailored to your progress."],
+  },
+  solutionTitle: "From design to solution",
+  kpis: [
+    { title: "Landing pages (Weightloss and Business)", text: "Separate pages for companies and patients put trust signals above the fold and speak each audience’s language. The metric shows how many visitors start the screening.", media: "img12", from: 6.2, to: 8.1, unit: "%", dec: 1, label: "Conversion Rate", badge: "+30.6%", caption: "Visit → screening started." },
+    { title: "Screening and app", text: "A step-by-step screening explains why each question is asked, and the app brings scheduling, prescriptions, and next steps into one timeline. No-show tracks appointments that were booked but never took place.", media: "img13", from: 22, to: 13, unit: "%", label: "No-show", badge: "-41%", caption: "Scheduled appointments not completed." },
+    { title: "Retention and satisfaction", text: "WhatsApp follow-ups and a clearer care timeline keep patients engaged after the first consultation. Retention at day 30 shows how many are still receiving ongoing care.", media: "img14", from: 52, to: 64, unit: "%", label: "Retention D30", badge: "+23%", caption: "Patients receiving ongoing care." },
+    { title: "Design System and Operations", text: "A lean, token-driven Design System versioned alongside the code cut visual rework between design and engineering. Defect density counts the interface bugs reported in each sprint.", media: "img15", from: 22, to: 7, unit: "", label: "UI Defect Density", badge: "-68%", caption: "Interface bugs reported per sprint." },
+  ],
   rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
 };

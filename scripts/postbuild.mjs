@@ -1,4 +1,4 @@
-// After `vite build`: prerender "/" and "/work-itau" into static HTML (crawlers / LLMs without JS) and write SEO files.
+// After `vite build`: prerender "/", "/work-itau" and "/work-vicore" into static HTML (crawlers / LLMs without JS) and write SEO files.
 // SITE_URL (env) is the canonical origin; switch it when the custom domain is live.
 // VITE_CONTACT_EMAIL (env, optional) is added to the structured data / llms.txt when set.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -46,6 +46,16 @@ try {
         inLanguage: "en-US", isPartOf: { "@id": `${SITE}/#website` },
       }],
     },
+    {
+      route: "/work-vicore", file: "dist/work-vicore.html", path: "/work-vicore",
+      title: "Vicore Telemedicine - Luiz Barros",
+      desc: content.VICORE.subtitle,
+      ld: [{
+        "@context": "https://schema.org", "@type": "CreativeWork", name: content.VICORE.title, url: `${SITE}/work-vicore`, description: content.VICORE.subtitle,
+        creator: { "@id": `${SITE}/#person` }, about: "Product design case study: B2C and B2B landing pages, a telemedicine and weight-loss app, a lean design system and growth design for Vicore.",
+        inLanguage: "en-US", isPartOf: { "@id": `${SITE}/#website` },
+      }],
+    },
   ];
 
   for (const pg of pages) {
@@ -84,8 +94,8 @@ try {
   writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     pages.map((p) => `  <url><loc>${SITE}${p.path === "/" ? "/" : p.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
   const faq = content.FAQ.map((f) => `- ${f.q} ${f.a}`).join("\n");
-  writeFileSync("dist/llms.txt", `# Luiz Barros\n\n> Lead Product Designer & AI Engineer based in São Paulo, Brazil (UTC-3). 12+ years designing digital products in fintech, mobility, proptech and telecom, with a focus on design systems and design-to-code. Founder of OMN1 Design, a design-led product and engineering studio.\n\n## Pages\n- [Portfolio](${SITE}/): intro, selected work, principles and FAQ\n- [BikeItaú & Ifood App case study](${SITE}/work-itau): app redesign, multi-brand design system, MFA fraud prevention and a gamified bike rebalancing program at Tembici\n\n## Contact\n${MAIL ? `- Email: ${MAIL}\n` : ""}- LinkedIn: ${content.LINKS.linkedin}\n- Book a 30-minute call: ${content.LINKS.bookCall}\n\n## FAQ\n${faq}\n`);
-  if (!existsSync("dist/work-itau.html")) throw new Error("missing dist/work-itau.html");
+  writeFileSync("dist/llms.txt", `# Luiz Barros\n\n> Lead Product Designer & AI Engineer based in São Paulo, Brazil (UTC-3). 12+ years designing digital products in fintech, mobility, proptech and telecom, with a focus on design systems and design-to-code. Founder of OMN1 Design, a design-led product and engineering studio.\n\n## Pages\n- [Portfolio](${SITE}/): intro, selected work, principles and FAQ\n- [BikeItaú & Ifood App case study](${SITE}/work-itau): app redesign, multi-brand design system, MFA fraud prevention and a gamified bike rebalancing program at Tembici\n- [Vicore Telemedicine case study](${SITE}/work-vicore): landing pages, telemedicine and weight-loss app, design system and growth design for a B2B2C healthtech\n\n## Contact\n${MAIL ? `- Email: ${MAIL}\n` : ""}- LinkedIn: ${content.LINKS.linkedin}\n- Book a 30-minute call: ${content.LINKS.bookCall}\n\n## FAQ\n${faq}\n`);
+  for (const f of ["dist/work-itau.html", "dist/work-vicore.html"]) if (!existsSync(f)) throw new Error("missing " + f);
 } finally {
   await vite.close();
 }

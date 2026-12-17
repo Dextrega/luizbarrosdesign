@@ -1,15 +1,18 @@
-import { useEffect, useState, type CSSProperties } from "react";
-import { ITAU, ITAU_MEDIA } from "../content";
+import { createContext, useContext, useEffect, useState, type CSSProperties } from "react";
+import { ITAU, ITAU_MEDIA, VICORE, VICORE_MEDIA, type CaseStudy } from "../content";
 import { readLiked, writeLiked } from "../lib/likes";
-import { navigate } from "../lib/route";
+import { navigate, type Route } from "../lib/route";
 import { useInView } from "../lib/useInView";
-import { ArrowLeft, CircleParkingOff, Gift, Heart, LockOpen, MessageCircleQuestion, ShieldAlert } from "./Icons";
+import { ArrowLeft, CircleParkingOff, Gift, Heart, LockOpen, MessageCircleQuestion, MessagesSquare, ShieldAlert, TextSearch, Users, Whatsapp } from "./Icons";
 import { ButtonCTA } from "./ButtonCTA";
 import { Label, Work } from "./Sections";
 
+type Ctx = { data: CaseStudy; media: typeof ITAU_MEDIA };
+const CaseCtx = createContext<Ctx>({ data: ITAU, media: ITAU_MEDIA });
+
 /** Image / video slot. Grey placeholder until ITAU_MEDIA[id] is filled in content.ts. The inner layer carries the parallax. */
 function Media({ id, className = "" }: { id: string; className?: string }) {
-  const m = ITAU_MEDIA[id];
+  const m = useContext(CaseCtx).media[id];
   const video = m && /\.(webm|mp4)$/i.test(m.src);
   return (
     <div className={`media ${className}`} data-media={id} data-parallax-host style={m?.ar ? ({ "--ar": m.ar } as CSSProperties) : undefined}>
@@ -22,35 +25,35 @@ function Media({ id, className = "" }: { id: string; className?: string }) {
   );
 }
 
-const INSIGHT_ICONS = { unlock: LockOpen, parking: CircleParkingOff, shield: ShieldAlert, question: MessageCircleQuestion, gift: Gift } as const;
+const INSIGHT_ICONS = { unlock: LockOpen, parking: CircleParkingOff, shield: ShieldAlert, question: MessageCircleQuestion, gift: Gift, users: Users, messages: MessagesSquare, search: TextSearch, whatsapp: Whatsapp } as const;
 
-/** Eased integer count from 0 to `to` once `run` is true. */
-function useCount(to: number, run: boolean, ms = 1600) {
+/** Eased count from 0 to `to` (rounded to `dec` decimals) once `run` is true. */
+function useCount(to: number, run: boolean, dec = 0, ms = 1600) {
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!run) return;
     let raf = 0; const t0 = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / ms);
-      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      const f = Math.pow(10, dec); setV(Math.round(to * f * (1 - Math.pow(1 - p, 3))) / f);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [run, to, ms]);
+  }, [run, to, dec, ms]);
   return v;
 }
 
-type Kpi = (typeof ITAU.kpis)[number];
+type Kpi = CaseStudy["kpis"][number];
 function KpiCard({ k }: { k: Kpi }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.5);
-  const from = useCount(k.from, seen), to = useCount(k.to, seen);
+  const d = k.dec ?? 0, from = useCount(k.from, seen, d), to = useCount(k.to, seen, d);
   return (
     <div className="kpi" ref={ref} role="group" aria-label={`${k.label}: ${k.from}${k.unit} to ${k.to}${k.unit}`}>
       <div className="kpi__row" aria-hidden="true">
-        <span className="kpi__v kpi__v--from mono">{from}{k.unit}</span>
+        <span className="kpi__v kpi__v--from mono">{from.toFixed(d)}{k.unit}</span>
         <span className="kpi__arrow" />
-        <span className="kpi__v kpi__v--to mono">{to}{k.unit}</span>
+        <span className="kpi__v kpi__v--to mono">{to.toFixed(d)}{k.unit}</span>
       </div>
       <div className="kpi__meta">
         <div className="kpi__lead"><span>{k.label}</span><span className="badge badge--success">{k.badge}</span></div>
@@ -62,6 +65,7 @@ function KpiCard({ k }: { k: Kpi }) {
 
 /** ButtonLike: outline heart → filled #C43146 heart. First click +1 (kept in localStorage), second click −1 and back to the initial state. */
 function LikeButton() {
+  const ITAU = useContext(CaseCtx).data;
   const [liked, setLiked] = useState(() => readLiked(ITAU.slug));
   const [taps, setTaps] = useState(0);
   const toggle = () => { const n = !liked; setLiked(n); writeLiked(ITAU.slug, n); setTaps((t) => t + 1); };
@@ -75,12 +79,13 @@ function LikeButton() {
   );
 }
 
-export function WorkItau({ onContact }: { onContact: () => void }) {
+function Case({ onContact, route }: { onContact: () => void; route: Route }) {
+  const ITAU = useContext(CaseCtx).data;
   const [hlRef, hl] = useInView<HTMLHeadingElement>(0.35);
   return (
     <main className="itau">
       {/* Block01 */}
-      <section className="b1 dark" aria-label="BikeItaú & Ifood App">
+      <section className="b1 dark" aria-label={ITAU.title}>
         <Media id="hero" className="media--hero" />
         <div className="b1__card light">
           <ButtonCTA appearance="solid" size="md" className="b1__back" data-theme="dark" onClick={() => navigate("/")}>
@@ -165,6 +170,23 @@ export function WorkItau({ onContact }: { onContact: () => void }) {
         <div className="container b7__inner"><Media id="img06" /><Media id="img07" /></div>
       </section>
 
+      {/* Block03 (second gallery, Vicore) */}
+      {ITAU.gallery2 && (
+        <section className="b3b dark" aria-label="Journey gallery">
+          <div className="container b3b__inner">
+            <div className="b3b__head">
+              <h2 className="title">{ITAU.gallery2.title}</h2>
+              <div className="b3b__lines">{ITAU.gallery2.lines.map((l) => <p key={l}>{l}</p>)}</div>
+            </div>
+            <div className="b3b__gallery">
+              <Media id="img08" />
+              <div className="b3b__row"><Media id="img09" /><Media id="img10" /></div>
+              <Media id="img11" />
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Block08 */}
       <section className="b8 dark" aria-label="Solution">
         <div className="container b8__inner">
@@ -203,7 +225,14 @@ export function WorkItau({ onContact }: { onContact: () => void }) {
       </section>
 
       {/* Works — the project's own card is left out */}
-      <Work excludeTo="/work-itau" bordered />
+      <Work excludeTo={route} bordered />
     </main>
   );
+}
+
+export function WorkItau({ onContact }: { onContact: () => void }) {
+  return <CaseCtx.Provider value={{ data: ITAU, media: ITAU_MEDIA }}><Case onContact={onContact} route="/work-itau" /></CaseCtx.Provider>;
+}
+export function WorkVicore({ onContact }: { onContact: () => void }) {
+  return <CaseCtx.Provider value={{ data: VICORE, media: VICORE_MEDIA }}><Case onContact={onContact} route="/work-vicore" /></CaseCtx.Provider>;
 }
