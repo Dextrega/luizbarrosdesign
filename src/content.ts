@@ -92,9 +92,19 @@ export const FAQ = [
  * Case study: BikeItaú & iFood App (Figma 260:1635). Copy comes from the Figma frame.
  * MEDIA: drop the final file paths here (relative to /public, e.g. "media/itau-hero.webm" or "img/itau-01.jpg"); empty = grey placeholder.
  */
-export const ITAU_MEDIA: Record<string, { src: string; alt?: string; poster?: string } | undefined> = {
-  hero: undefined, img01: undefined, img02: undefined, img03: undefined, img04: undefined, img05: undefined, img06: undefined,
-  img07: undefined, img08: undefined, img09: undefined, img10: undefined, img11: undefined,
+export const ITAU_MEDIA: Record<string, { src: string; alt?: string; poster?: string; ar?: string } | undefined> = {
+  hero: { src: "media/itau/hero.jpg", ar: "2/1", alt: "Woman holding a smartphone with the BikeItaú app on the handlebars of a BikeItaú Sampa bike in a park" },
+  img01: { src: "media/itau/img01.jpg", ar: "1760/800", alt: "Four smartphones showing the redesigned BikeItaú app: sign-in, splash, trip timer and station map" },
+  img02: { src: "media/itau/img02.jpg", ar: "656/800", alt: "Front view of a BikeItaú Sampa bike with its orange tembici dashboard panel" },
+  img03: { src: "media/itau/img03.jpg", ar: "656/800", alt: "Mão na Roda screens: points level, daily and weekly challenges, and rewards" },
+  img04: { src: "media/itau/img04.jpg", ar: "1760/800", alt: "BikeItaú website on a laptop next to the app sign-in screen on a phone" },
+  img05: { src: "media/itau/img05.jpg", ar: "2/1", alt: "Cyclist in an orange shirt shielding her eyes from the sun next to a row of tembici bikes" },
+  img06: { src: "media/itau/img06.jpg", ar: "1600/1280", alt: "BikeItaú website designs: homepage hero, city cards and app download section" },
+  img07: { src: "media/itau/img07.jpg", ar: "816/1280", alt: "BikeItaú website on mobile: hero, app download steps and station finder" },
+  img08: { src: "media/itau/img08.jpg", ar: "1128/960", alt: "App redesign screens: sign-in, station details and return-station selection" },
+  img09: { src: "media/itau/img09.jpg", ar: "1128/960", alt: "Registration screens: email and password validation and the personal information form" },
+  img10: { src: "media/itau/img10.jpg", ar: "1128/960", alt: "Mão na Roda program screens: points level, daily challenge and opt-in dialog" },
+  img11: { src: "media/itau/img11.jpg", ar: "1128/960", alt: "App map with a +50 points notification and station availability markers" },
 };
 
 export const ITAU = {

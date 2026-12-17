@@ -427,13 +427,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .block07--bordered { border-top: 1px solid var(--stroke-neutral-strong); }
 .itau { display: block; }
 .media { position: relative; overflow: hidden; background: #d9d9d9; color: #000000a3; min-width: 0; }
-.media__inner { position: absolute; inset: -32px 0; display: grid; place-items: center; transform: translate3d(0, calc(var(--py, 0) * 1px), 0); will-change: transform; }
+.media__inner { position: absolute; inset: -14px 0; display: grid; place-items: center; transform: translate3d(0, clamp(-14px, calc(var(--py, 0) * 1px), 14px), 0); will-change: transform; }
 .media__inner > img, .media__inner > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media__ph { font-size: 14px; line-height: 20px; }
 
 /* Block01 */
 .b1 { position: relative; min-height: 800px; display: flex; align-items: flex-end; background: #000; overflow: hidden; }
 .media--hero { position: absolute; inset: 0; background: #0d0d0d; color: #ffffff7a; }
+.media--hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #00000033, #00000000); pointer-events: none; } /* Figma "Overlay": 20% black -> transparent */
 .b1__card { position: relative; width: min(800px, 100%); padding: var(--sp-xl) var(--sp-xxl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-md); background: #fff; color: #141414; }
 /* ButtonBack (Figma 263:2034): DS ButtonCTA MD · Neutral · Solid on dark-mode tokens → white fill, #141414 text; hover/press from the DS */
 .b1__back { padding-inline: var(--sp-sm); }
@@ -534,20 +535,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (max-width: 760px) {
   .b1 { min-height: 0; flex-direction: column; align-items: stretch; }
-  .media--hero { position: relative; inset: auto; height: 360px; margin-top: 0; }
+  .media--hero { position: relative; inset: auto; height: 360px; margin-top: 0; } .media--hero .media__inner > img { object-position: 57% 50%; }
+  .media__inner { inset: -8px 0; transform: translate3d(0, clamp(-8px, calc(var(--py, 0) * 1px), 8px), 0); }
   .b1__card { width: 100%; padding: var(--sp-lg) var(--sp-md); }
   .b1__title { font-size: 44px; line-height: 48px; letter-spacing: -.88px; }
   .b2__inner { padding-block: var(--sp-lg); }
   .b2__row { flex-direction: column; gap: var(--sp-lg); } .b2__box { width: 100%; }
   .b3__inner { padding-block: var(--sp-xl); }
-  .b3__row { height: auto; grid-template-columns: 1fr !important; } .b3__row .media { height: 240px; }
+  .b3__row { height: auto; grid-template-columns: 1fr !important; } .b3__row .media { height: auto; aspect-ratio: var(--ar, 16/9); }
   .b4__inner, .b8__inner { padding-block: var(--sp-xl); } .b8__inner { padding-top: 0; }
-  .b5__inner .media { height: 240px; }
+  .b5__inner .media { height: auto; aspect-ratio: var(--ar, 2/1); }
   .b6__inner { flex-direction: column; padding-block: var(--sp-xl); gap: var(--sp-xl); } .b6__right { width: 100%; gap: var(--sp-md); }
-  .b7__inner { height: auto; grid-template-columns: 1fr; padding-bottom: var(--sp-xl); } .b7__inner .media { height: 280px; }
+  .b7__inner { height: auto; grid-template-columns: 1fr; padding-bottom: var(--sp-xl); } .b7__inner .media { height: auto; aspect-ratio: var(--ar, 4/3); }
   .b9__inner { padding-block: var(--sp-xl); gap: var(--sp-lg); }
   .b9__row, .b9__row--flip { grid-template-columns: 1fr; min-height: 0; gap: 0; }
-  .b9__row .media { height: 280px; order: 1; } .b9__row .b9__text, .b9__row--flip .b9__text { order: 2; border-top: 0; padding: var(--sp-md); gap: var(--sp-md); }
+  .b9__row .media { height: auto; aspect-ratio: var(--ar, 4/3); order: 1; } .b9__row .b9__text, .b9__row--flip .b9__text { order: 2; border-top: 0; padding: var(--sp-md); gap: var(--sp-md); }
   .b9__row .media { order: 1; }
   .kpi { padding: var(--sp-sm); } .kpi__row { font-size: 32px; line-height: 32px; letter-spacing: -.64px; gap: var(--sp-xs); }
   .rate { min-height: 0; } .rate__inner { padding-block: var(--sp-xl); }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ITAU, ITAU_MEDIA } from "../content";
 import { readLiked, writeLiked } from "../lib/likes";
 import { navigate } from "../lib/route";
@@ -12,11 +12,11 @@ function Media({ id, className = "" }: { id: string; className?: string }) {
   const m = ITAU_MEDIA[id];
   const video = m && /\.(webm|mp4)$/i.test(m.src);
   return (
-    <div className={`media ${className}`} data-media={id} data-parallax-host>
-      <div className="media__inner" data-parallax="0.08" data-parallax-max="28">
+    <div className={`media ${className}`} data-media={id} data-parallax-host style={m?.ar ? ({ "--ar": m.ar } as CSSProperties) : undefined}>
+      <div className="media__inner" data-parallax="0.08" data-parallax-max="14">
         {!m && <span className="media__ph mono">{id}</span>}
         {m && video && <video src={m.src} poster={m.poster} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />}
-        {m && !video && <img src={m.src} alt={m.alt ?? ""} loading="lazy" />}
+        {m && !video && <img src={m.src} alt={m.alt ?? ""} loading={id === "hero" ? "eager" : "lazy"} decoding="async" fetchPriority={id === "hero" ? "high" : undefined} />}
       </div>
     </div>
   );
