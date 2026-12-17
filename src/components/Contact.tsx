@@ -3,6 +3,7 @@ import type { FormEvent, KeyboardEvent } from "react";
 import { LINKS } from "../content";
 import { sendContact } from "../lib/sendContact";
 import { ButtonCTA } from "./ButtonCTA";
+import { CodeTypewriter } from "./CodeTypewriter";
 import { AlertCircle, Check, CheckCircle, ChevronDown, ChevronUp, XCircle, XMark } from "./Icons";
 
 /** Contact overlay (Figma 213:3213 default · 248:10108 required · 248:11054 filled · 248:10598 comboboxes). */
@@ -16,6 +17,13 @@ const TOPICS = [
 ];
 const SOURCES = ["Linkedin", "Google", "Dribbble", "Referral (a colleague or friend)", "Instagram", "Event or talk", "Other"];
 const MAX = 300;
+const CODE_LINES = [
+  "// TODO: fix the 1px misalignment nobody else noticed",
+  "if (design.isGood()) { nobody.notices(); } // that's the point",
+  "const padding = 24; // no, not 23. not 25. twenty-four.",
+  'git commit -m "moved it 2px left. worth it."',
+  "while (!stakeholder.approved) { iterate(); } // see you in v47",
+];
 /** International calling codes (ISO 3166 code · name · dial). Default: Brazil. */
 const COUNTRIES: { iso: string; name: string; dial: string }[] = [
   { iso: "BR", name: "Brazil", dial: "55" }, { iso: "US", name: "United States", dial: "1" }, { iso: "CA", name: "Canada", dial: "1" },
@@ -292,8 +300,8 @@ export function Contact({ onClose, openerRef }: { onClose: () => void; openerRef
         </div>
         <div className="contact__body">
           <aside className="contact__aside" aria-hidden="false">
-            <div className="contact__photo"><img src="img/contact.jpg" alt="" /></div>
-            <figure className="contact__quote"><blockquote>Design is intelligence made visible.</blockquote></figure>
+            <div className="contact__photo"><video src="media/contact-video-loop.webm" poster="img/contact.jpg" autoPlay loop muted playsInline preload="auto" aria-hidden="true" /></div>
+            <CodeTypewriter lines={CODE_LINES} />
           </aside>
           <form className="contact__form" onSubmit={submit} noValidate aria-busy={phase === "sending"}>
             <fieldset className="contact__fields" disabled={phase === "sending" || phase === "success"}>
