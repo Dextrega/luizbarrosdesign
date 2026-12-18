@@ -57,7 +57,8 @@ export function Indicators() {
         <div className="indicators" ref={ref} data-parallax="0.07" data-parallax-max="36">
           {INDICATORS.map((it) => (
             <div className="indicator" key={it.caption[0]}>
-              <p className="indicator__num mono" aria-label={`${it.value}${it.suffix}`}>
+              <p className="indicator__num mono">
+                <span className="sr-only">{it.value}{it.suffix}</span>
                 <span aria-hidden="true"><CountUp to={it.value} run={run} />{it.suffix}</span>
               </p>
               <p className="indicator__cap">{it.caption.map((l) => <span key={l}>{l}{" "}</span>)}</p>

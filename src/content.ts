@@ -1,6 +1,6 @@
 /** All site copy (en-US). Figma is the source of truth; FAQ answers come from the content doc (answers 2 and 3 are still unconfirmed). */
 
-export const SPLASH_MS = 2000; // total splash time
+export const SPLASH_MS = 1200; // total splash time (first visit of a session only)
 export const SPLASH_FADE_MS = 300; // ease-out dissolve, included in SPLASH_MS
 export const SCROLL_MS = 600;
 

@@ -1,3 +1,8 @@
+/* Metric-matched fallbacks (size-adjust + ascent/descent overrides) so the swap to the webfonts barely moves the layout. */
+@font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 106.11%; ascent-override: 94.71%; descent-override: 27.8%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Mono Fallback"; src: local("Courier New"), local("Liberation Mono"); size-adjust: 99.98%; ascent-override: 100.52%; descent-override: 29.5%; line-gap-override: 0%; }
+@font-face { font-family: "Source Serif Fallback"; font-style: italic; src: local("Times New Roman Italic"), local("Times-Italic"), local("Liberation Serif Italic"); size-adjust: 109.04%; ascent-override: 95.01%; descent-override: 30.72%; line-gap-override: 0%; }
+
 /* Tokens mirror the Figma variables (Semantic / Spacement / Size). */
 :root {
   --sp-xxs: 4px; --sp-xs: 8px; --sp-sm: 16px; --sp-md: 24px; --sp-lg: 48px; --sp-xl: 64px; --sp-xxl: 128px; --sp-ultra: 256px;
@@ -9,7 +14,7 @@
   --accent: #734bd2;
   --container: 1224px;
   --header-h: 88px;
-  --sans: "Geist Variable", system-ui, sans-serif; --mono: "Geist Mono Variable", ui-monospace, monospace; --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Geist Variable", "Geist Fallback", system-ui, sans-serif; --mono: "Geist Mono Variable", "Geist Mono Fallback", ui-monospace, monospace; --serif: "Source Serif 4", "Source Serif Fallback", Georgia, serif;
 }
 /* Semantic theme tokens. The DS resolves the same names per Figma mode: dark surface → light content, light surface → dark content.
    Dark Surface/Neutral/{VerySubtle,Medium,Strong} come from the DS token ramp (Key.Neutral, Dark.json); Opacity/Inverse/Subtle (dark) is inferred: "provisional". */
@@ -141,9 +146,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__sub { width: min(480px, 100%); color: var(--t-inv-vstrong); }
 .hero__actions { display: flex; gap: var(--sp-md); }
 .hero__content { transform: translate3d(0, calc(var(--py, 0) * 1px), 0); }
-.hero .hero__content > * { opacity: 0; transform: translateY(8px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
-.hero[data-entered="true"] .hero__content > * { opacity: 1; transform: none; }
+/* the h1 is always visible (also in the prerendered HTML); only the sub-copy and the CTAs ease in */
+.hero .hero__content > :nth-child(n+2) { opacity: 0; transform: translateY(8px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
+.hero[data-entered="true"] .hero__content > :nth-child(n+2) { opacity: 1; transform: none; }
 .hero[data-entered="true"] .hero__content > :nth-child(2) { transition-delay: 80ms; } .hero[data-entered="true"] .hero__content > :nth-child(3) { transition-delay: 160ms; }
+
+/* Typewriter: the ghost reserves the final width; the live word is absolutely positioned on top of it */
+.tw-box { position: relative; display: inline-block; vertical-align: bottom; }
+.tw-ghost { display: inline-block; visibility: hidden; white-space: nowrap; padding-right: .3em; text-decoration: none; }
+.tw-live { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* Typewriter */
 .tw { display: inline-block; vertical-align: bottom; white-space: nowrap; clip-path: inset(-0.3em 0 -0.45em -0.1em); } /* clips the reveal horizontally only, so descenders (f, g, p, q) are not cut */

@@ -1,7 +1,7 @@
 // After `vite build`: prerender "/", "/work-itau" and "/work-vicore" into static HTML (crawlers / LLMs without JS) and write SEO files.
 // SITE_URL (env) is the canonical origin; switch it when the custom domain is live.
 // VITE_CONTACT_EMAIL (env, optional) is added to the structured data / llms.txt when set.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createServer } from "vite";
 
 const SITE = (process.env.SITE_URL || "https://luizbarrosdesign.vercel.app").replace(/\/$/, "");
@@ -14,6 +14,10 @@ try {
   const { render } = await vite.ssrLoadModule("/src/prerender.tsx");
   const content = await vite.ssrLoadModule("/src/content.ts");
   const template = readFileSync("dist/index.html", "utf8");
+  // Preload the above-the-fold webfonts (hashed names, so discovered here): Geist (sans) and Source Serif 4 italic (typewriter word).
+  const fonts = readdirSync("dist/assets").filter((f) => /^(geist-latin-wght-normal|source-serif-4-latin-400-italic)-.*\.woff2$/.test(f));
+  if (fonts.length !== 2) throw new Error("expected 2 font files to preload, found " + fonts.length);
+  const preloads = fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`).join("\n    ");
 
   const person = {
     "@type": "Person", "@id": `${SITE}/#person`, name: "Luiz Barros", url: SITE,
@@ -83,7 +87,7 @@ try {
     const out = template
       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(pg.title)}</title>`)
       .replace(/<meta name="description"[^>]*>\s*/, "")
-      .replace("</head>", () => `  ${head}\n  </head>`)
+      .replace("</head>", () => `  ${preloads}\n    ${head}\n  </head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
     if (!out.includes(html.slice(0, 40))) throw new Error("prerender injection failed for " + pg.route);
     writeFileSync(pg.file, out);
