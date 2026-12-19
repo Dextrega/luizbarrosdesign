@@ -69,7 +69,7 @@ export const MARQUEE_ROWS = [
 /** `to` = internal route of the case study page (only BikeItaú has one so far). */
 export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" | "/work-vicore" | "/work-autobanking" }[] = [
   { n: ".01", meta: "@vicorebr / 2026", title: "Vicore Telemedicine & Weightloss", img: "img/work-vicore.jpg", to: "/work-vicore" },
-  { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.webp", to: "/work-autobanking" },
+  { n: ".02", meta: "@qitech / 2025", title: "AutoBanking CaaS", img: "img/work-autobanking.webp", to: "/work-autobanking" },
   { n: ".03", meta: "@alelo / 2025", title: "MeuAlelo Platform\n& RangoDS", img: "img/work-alelo.webp" },
   { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.webp" },
   { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },

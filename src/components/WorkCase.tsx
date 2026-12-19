@@ -63,18 +63,16 @@ function KpiCard({ k }: { k: Kpi }) {
   );
 }
 
-/** ButtonLike: outline heart → filled #C43146 heart. First click +1 (kept in localStorage), second click −1 and back to the initial state. */
+/** ButtonLike: outline heart → filled #C43146 heart, kept per browser in localStorage. The counter is hidden until there is a database (likeBase stays in content.ts). */
 function LikeButton() {
   const ITAU = useContext(CaseCtx).data;
   const [liked, setLiked] = useState(() => readLiked(ITAU.slug));
   const [taps, setTaps] = useState(0);
   const toggle = () => { const n = !liked; setLiked(n); writeLiked(ITAU.slug, n); setTaps((t) => t + 1); };
-  const count = ITAU.likeBase + (liked ? 1 : 0);
   return (
     <button type="button" className="cta cta--md cta--neutral cta--outlined w-x20 like" data-liked={liked} aria-pressed={liked} onClick={toggle}
-      aria-label={`${liked ? "Unlike" : "Like"} this project. ${count} likes`}>
+      aria-label={`${liked ? "Unlike" : "Like"} this project`}>
       <Heart key={liked ? `on-${taps}` : "off"} className="like__icon" filled={liked} width={20} height={20} />
-      <span className="like__count" key={count} aria-hidden="true">{count}</span>
     </button>
   );
 }
