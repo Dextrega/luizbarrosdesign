@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useState, type CSSProperties } from "react";
-import { ITAU, ITAU_MEDIA, VICORE, VICORE_MEDIA, type CaseStudy } from "../content";
+import { AUTOBANKING, AUTOBANKING_MEDIA, ITAU, ITAU_MEDIA, VICORE, VICORE_MEDIA, type CaseStudy } from "../content";
 import { readLiked, writeLiked } from "../lib/likes";
 import { navigate, type Route } from "../lib/route";
 import { useInView } from "../lib/useInView";
-import { ArrowLeft, CircleParkingOff, Gift, Heart, LockOpen, MessageCircleQuestion, MessagesSquare, ShieldAlert, TextSearch, Users, Whatsapp } from "./Icons";
+import { ArrowLeft, Car, CircleParkingOff, FileChartColumnIncreasing, Gift, Heart, LetterText, LockOpen, MessageCircleQuestion, MessageSquareX, MessagesSquare, PencilRuler, ShieldAlert, TextSearch, Users, Whatsapp } from "./Icons";
 import { ButtonCTA } from "./ButtonCTA";
 import { Label, Work } from "./Sections";
 
@@ -25,7 +25,7 @@ function Media({ id, className = "" }: { id: string; className?: string }) {
   );
 }
 
-const INSIGHT_ICONS = { unlock: LockOpen, parking: CircleParkingOff, shield: ShieldAlert, question: MessageCircleQuestion, gift: Gift, users: Users, messages: MessagesSquare, search: TextSearch, whatsapp: Whatsapp } as const;
+const INSIGHT_ICONS = { unlock: LockOpen, parking: CircleParkingOff, shield: ShieldAlert, question: MessageCircleQuestion, gift: Gift, users: Users, messages: MessagesSquare, search: TextSearch, whatsapp: Whatsapp, messageX: MessageSquareX, letterText: LetterText, fileChart: FileChartColumnIncreasing, car: Car, pencilRuler: PencilRuler } as const;
 
 /** Eased count from 0 to `to` (rounded to `dec` decimals) once `run` is true. */
 function useCount(to: number, run: boolean, dec = 0, ms = 1600) {
@@ -105,7 +105,9 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
         <div className="container b2__inner">
           <Label name="context" />
           <div className="b2__row">
-            <div className="b2__box">{ITAU.context.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}</div>
+            <div className="b2__box">{ITAU.context.map((t) => typeof t === "string"
+              ? <p key={t.slice(0, 24)}>{t}</p>
+              : <p key={t.label}><strong>{t.label}:</strong> {t.text}</p>)}</div>
             <dl className="b2__list">
               {ITAU.scope.map(([t, d]) => (
                 <div className="b2__item" key={t}><dt>{t}</dt><dd>{d}</dd></div>
@@ -120,6 +122,7 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
         <div className="container b3__inner">
           <div className="b3__row b3__row--a"><Media id="img01" /><Media id="img02" /></div>
           <div className="b3__row b3__row--b"><Media id="img03" /><Media id="img04" /></div>
+          {ITAU.extra && <div className="b3__row b3__row--wide"><Media id={ITAU.extra.wide} /></div>}
         </div>
       </section>
 
@@ -128,13 +131,13 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
         <div className="container b4__inner">
           <Label name="what-if" light />
           <h2 className={`title${hl ? " is-in" : ""}`} ref={hlRef}>
-            {ITAU.whatIf.lead}<em className="serif serif--hl">{ITAU.whatIf.em}</em>
+            {ITAU.whatIf.lead}<em className="serif serif--hl">{ITAU.whatIf.em}</em>{ITAU.whatIf.tail}
           </h2>
         </div>
       </section>
 
       {/* Block05 */}
-      <section className="b5 dark" aria-label="Image"><div className="container b5__inner"><Media id="img05" /></div></section>
+      <section className="b5 dark" aria-label="Image"><div className="container b5__inner"><Media id={ITAU.extra?.block05 ?? "img05"} /></div></section>
 
       {/* Block06 */}
       <section className="b6 dark" aria-label="Challenge and research">
@@ -166,9 +169,21 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
       </section>
 
       {/* Block07 */}
-      <section className="b7 dark" aria-label="Research images">
-        <div className="container b7__inner"><Media id="img06" /><Media id="img07" /></div>
-      </section>
+      {ITAU.extra ? (
+        <section className="b7x dark" aria-label="Product screens">
+          <div className="container b7x__inner">
+            <div className="b7x__grid">{ITAU.extra.grid.map((id) => <Media key={id} id={id} />)}</div>
+            <div className="b7x__strip">
+              <div className="b3__row b3__row--b"><Media id={ITAU.extra.strip[0]} /><Media id={ITAU.extra.strip[1]} /></div>
+              <div className="b3__row b3__row--a"><Media id={ITAU.extra.strip[2]} /><Media id={ITAU.extra.strip[3]} /></div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="b7 dark" aria-label="Research images">
+          <div className="container b7__inner"><Media id="img06" /><Media id="img07" /></div>
+        </section>
+      )}
 
       {/* Block03 (second gallery, Vicore) */}
       {ITAU.gallery2 && (
@@ -188,9 +203,9 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
       )}
 
       {/* Block08 */}
-      <section className="b8 dark" aria-label="Solution">
+      <section className="b8 dark" aria-label="Outcomes">
         <div className="container b8__inner">
-          <Label name="solution" light />
+          <Label name="outcomes" light />
           <h2 className="title">{ITAU.solutionTitle}</h2>
         </div>
       </section>
@@ -235,4 +250,7 @@ export function WorkItau({ onContact }: { onContact: () => void }) {
 }
 export function WorkVicore({ onContact }: { onContact: () => void }) {
   return <CaseCtx.Provider value={{ data: VICORE, media: VICORE_MEDIA }}><Case onContact={onContact} route="/work-vicore" /></CaseCtx.Provider>;
+}
+export function WorkAutobanking({ onContact }: { onContact: () => void }) {
+  return <CaseCtx.Provider value={{ data: AUTOBANKING, media: AUTOBANKING_MEDIA }}><Case onContact={onContact} route="/work-autobanking" /></CaseCtx.Provider>;
 }

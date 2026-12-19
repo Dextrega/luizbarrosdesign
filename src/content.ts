@@ -67,9 +67,9 @@ export const MARQUEE_ROWS = [
 
 /** Labels from Figma Block07 (hidden Label frames 207:3179 / 180:496 / 207:3185 / 207:3191 / 207:3199). */
 /** `to` = internal route of the case study page (only BikeItaú has one so far). */
-export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" | "/work-vicore" }[] = [
+export const WORK: { n: string; meta: string; title: string; img: string; to?: "/work-itau" | "/work-vicore" | "/work-autobanking" }[] = [
   { n: ".01", meta: "@vicorebr / 2026", title: "Vicore Telemedicine & Weightloss", img: "img/work-vicore.jpg", to: "/work-vicore" },
-  { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.webp" },
+  { n: ".02", meta: "@qitech / 2026", title: "AutoCred, AutoEquity & CarPago AutoBanking", img: "img/work-autobanking.webp", to: "/work-autobanking" },
   { n: ".03", meta: "@alelo / 2025", title: "MeuAlelo Platform\n& RangoDS", img: "img/work-alelo.webp" },
   { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.webp" },
   { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },
@@ -107,11 +107,13 @@ export const ITAU_MEDIA: Record<string, { src: string; alt?: string; poster?: st
   img11: { src: "media/itau/img11.jpg", ar: "1128/960", alt: "App map with a +50 points notification and station availability markers" },
 };
 
-export type InsightIcon = "unlock" | "parking" | "shield" | "question" | "gift" | "users" | "messages" | "search" | "whatsapp";
+export type InsightIcon = "unlock" | "parking" | "shield" | "question" | "gift" | "users" | "messages" | "search" | "whatsapp" | "messageX" | "letterText" | "fileChart" | "car" | "pencilRuler";
+/** Context paragraph: plain text, or a bold-labelled line ("AutoCred: …"). */
+export type ContextItem = string | { label: string; text: string };
 export interface CaseStudy {
   slug: string; likeBase: number; title: string; meta: string; subtitle: string;
-  context: readonly string[]; scope: readonly (readonly [string, string])[];
-  whatIf: { lead: string; em: string };
+  context: readonly ContextItem[]; scope: readonly (readonly [string, string])[];
+  whatIf: { lead: string; em: string; tail?: string };
   challenge: readonly string[]; tools: string; activities: string;
   insights: readonly { icon: InsightIcon; title: string; text: string }[]; insightsNote: string;
   /** Optional second gallery (Block03 of the Vicore frame): headline, supporting lines and the img08–img11 slots. */
@@ -119,6 +121,8 @@ export interface CaseStudy {
   solutionTitle: string;
   kpis: readonly { title: string; text: string; media: string; from: number; to: number; unit: string; dec?: number; label: string; badge: string; caption: string }[];
   rating: { title: string; text: string };
+  /** AutoBanking layout (Figma 309:1482): `wide` = third gallery row, `block05` = the centred image, `grid` = 2×2 block, `strip` = 328/880 rows (560 high). */
+  extra?: { wide: string; block05: string; grid: readonly string[]; strip: readonly string[] };
 }
 
 export const ITAU: CaseStudy = {
@@ -239,4 +243,80 @@ export const VICORE: CaseStudy = {
     { title: "Design System and Operations", text: "A lean, token-driven Design System versioned alongside the code cut visual rework between design and engineering. Defect density counts the interface bugs reported in each sprint.", media: "img15", from: 22, to: 7, unit: "", label: "UI Defect Density", badge: "-68%", caption: "Interface bugs reported per sprint." },
   ],
   rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
+};
+
+/** Case study: AutoBanking CaaS (Figma 309:1482). Copy follows the Figma frame; KPI paragraphs are written for the page. */
+export const AUTOBANKING_MEDIA: typeof ITAU_MEDIA = {
+  hero: { src: "media/autobanking/hero.jpg", ar: "2/1", alt: "Dealership meeting: a salesperson takes notes next to a laptop showing the purple AutoBanking dashboard while two customers listen" },
+  img01: { src: "media/autobanking/img01.jpg", ar: "1760/800", alt: "Three phones showing the AutoBanking collections app: installment list, payment details and PIX payment code" },
+  img02: { src: "media/autobanking/img02.jpg", ar: "656/800", alt: "AutoBanking credit simulation on a laptop: step list and installment options with a Select button" },
+  img03: { src: "media/autobanking/img03.jpg", ar: "656/800", alt: "SmartPOS payment terminal showing the simulator with a sale value keypad" },
+  img04: { src: "media/autobanking/img04.jpg", ar: "1808/856", alt: "AutoBanking new simulation screen with vehicle value, down payment slider and simulation summary" },
+  img05: { src: "media/autobanking/img05.jpg", ar: "2448/800", alt: "Tilted grid of AutoBanking and CarPago screens: financing data form, summary dashboard and contracts list" },
+  img06: { src: "media/autobanking/img06.jpg", ar: "1600/800", alt: "Man typing on a laptop inside a car, with the AutoBanking dashboard showing contract distribution and portfolio behavior" },
+  img07: { src: "media/autobanking/img07.jpg", ar: "1208/960", alt: "AutoBanking collections portal with an installment list and a payment slip dialog with QR code" },
+  img08: { src: "media/autobanking/img08.jpg", ar: "1208/960", alt: "AutoBanking simulations list with the “How do you want to simulate?” dialog and a proposal summary" },
+  img09: { src: "media/autobanking/img09.jpg", ar: "1208/960", alt: "CarPago white-label portal: new collateral screen and summary dashboard in the brown brand theme" },
+  img10: { src: "media/autobanking/img10.jpg", ar: "1208/960", alt: "White-label sign-in and dashboard themed for a partner, built on the same codebase" },
+  img11: { src: "media/autobanking/img11.jpg", ar: "656/1120", alt: "Appraiser side panel with name, ID, birth date, email, mobile and politically exposed person fields" },
+  img12: { src: "media/autobanking/img12.jpg", ar: "1760/1120", alt: "Simulation summary panel with identification and vehicle cards" },
+  img13: { src: "media/autobanking/img13.jpg", ar: "1760/1120", alt: "New simulation settings menu with toggles for values, return, autofill and created simulations" },
+  img14: { src: "media/autobanking/img14.jpg", ar: "656/1120", alt: "Appraisers card with the appraiser’s details and an “Add new” dashed button" },
+  img15: { src: "media/autobanking/img15.jpg", ar: "1128/960", alt: "Vehicle data step of the simulation with plate, brand, model and year fields, some autofilled" },
+  img16: { src: "media/autobanking/img16.jpg", ar: "1128/960", alt: "CarPago company registration with a step list and the bank details form" },
+  img17: { src: "media/autobanking/img17.jpg", ar: "1128/960", alt: "Design system components in context: vehicle form, simulation summary and down payment slider" },
+  img18: { src: "media/autobanking/img18.jpg", ar: "1128/960", alt: "Experience rating dialog with five stars, a comment field and Rate button over the installment options" },
+};
+
+export const AUTOBANKING: CaseStudy = {
+  slug: "work-autobanking",
+  likeBase: 247,
+  title: "AutoBanking CaaS",
+  meta: "@qitech  /  2025",
+  subtitle: "How consolidating platforms into a multi-brand React design system, implementing a phased credit simulation, and automating KYC onboarding accelerated AutoBanking’s automotive lending operations (CaaS) for dealers and white-label partners.",
+  context: [
+    "I worked as Lead Product Designer at AutoBanking, a B2B Credit-as-a-Service (CaaS) fintech for the automotive industry. I led the design of three product areas:",
+    { label: "AutoCred", text: "Automotive financing for customers looking to purchase a vehicle." },
+    { label: "CarPago", text: "Credit secured by a vehicle, designed for customers who already own a vehicle outright and wish to obtain credit by using that asset as collateral." },
+    { label: "FloorPlan", text: "Floor plan financing for pre-owned vehicles, designed for dealers who need to acquire inventory." },
+    "The operation serves dealerships and dealers that offer credit to their customers. The core journey covers dealer onboarding, financing option simulation, proposal execution, and real-time disbursement tracking.",
+  ],
+  scope: [
+    ["Platforms\nWeb CaaS", "AutoCred and CarPago: credit simulation, proposal creation, and tracking for dealers at partner companies."],
+    ["App\nSmartPOS", "SmartPOS merchant acquiring app for dealership merchants."],
+    ["Design System\nmulti-brand", "A single library serving all products and white-label partners."],
+    ["Enhancement\nSimulation 2.0", "Phased walkthrough + checkout preview of credit terms."],
+    ["Product\nDiscovery", "Product Discovery for Floor Plan and Auto Equity, including operational workflow mapping."],
+  ],
+  whatIf: { lead: "", em: "The entire credit infrastructure", tail: ", from origination and disbursement to the assignment of credit rights." },
+  challenge: [
+    "Migrate and consolidate the Angular platform into the React-based AutoBanking Design System, serving all products consistently.",
+    "Work as the sole Product Designer, with autonomy and a steady cadence, on a team composed primarily of Engineering, Sales, and Finance.",
+    "Acquisition by Qi Tech: integrate infrastructure and API requirements without losing the AutoBanking brand identity.",
+    "Implement security and architecture with KYC validation and bureau checks for real-time autofill and credential validation.",
+    "Reduce friction in the credit simulation without sacrificing the data required for analysis.",
+    "Support multiple white-label partners from a single codebase.",
+    "Map the end-to-end operational workflow (retailer, Sales, Finance) to make disbursements traceable.",
+    "Conduct discovery for Floor Plan and Auto Equity, credit products with rules and target audiences distinct from CDC.",
+  ],
+  tools: "Figma, PostHog, Jira, Notion, Google Meet, Slack, Claude Design.",
+  activities: "Android Apps, Landing Page, Design System, interviews and usability testing, Personas, Design Studio, Consumer Journey Map, Service Blueprint, Product Discovery, Data Analysis, OKRs & KPI Review.",
+  insights: [
+    { icon: "messages", title: "The simulation happens at the sales counter, not at the underwriting desk", text: "Retailers simulate with the customer present; dense, jargon-heavy screens caused abandonment." },
+    { icon: "messageX", title: "Rejection without an explanation creates distrust", text: "Unexplained denials sent retailers to competitors; knowing what to adjust mattered more than approval." },
+    { icon: "letterText", title: "Data entry rework was the biggest hidden cost", text: "Data already in bureaus was retyped by hand, causing errors and rework across teams." },
+    { icon: "fileChart", title: "Finance tracks disbursements but lacked visibility into operations", text: "About 4 in 10* support inquiries asked for application status." },
+    { icon: "car", title: "Floor Plan requires an inventory view, not an application view", text: "Managers think in vehicles, due dates and available credit." },
+    { icon: "pencilRuler", title: "White-label solutions cannot look like a “third-party product”", text: "Partners accepted the standard flow but needed their own visual identity at no extra cost." },
+  ],
+  insightsNote: "Combining interviews (n = 14*), funnels and session replays in PostHog, Google Analytics data, and usability testing.",
+  solutionTitle: "From design to solution",
+  kpis: [
+    { title: "AutoCred Simulation (walkthrough + checkout preview)", text: "The simulation became a phased walkthrough with a checkout preview of the credit terms, asking only for the data the analysis needs at each step. The metric shows how many people abandon the form before reaching the conditions.", media: "img15", from: 41, to: 26, unit: "%", label: "Drop-off Rate", badge: "-37%", caption: "Abandonment in the simulation form." },
+    { title: "Retailer onboarding and security", text: "KYC validation and bureau checks autofill data and validate credentials in real time, replacing manual typing. The metric tracks registrations flagged for inconsistencies or suspected fraud.", media: "img16", from: 3.4, to: 0.9, unit: "%", dec: 1, label: "Fraud / Inconsistency Rate", badge: "-74%", caption: "Registrations with inconsistencies or suspected fraud." },
+    { title: "Design System Design-to-Code", text: "Migrating the Angular platform to a multi-brand React design system lets every product and white-label partner ship from the same components. Adoption counts the screens built with them.", media: "img17", from: 0, to: 78, unit: "%", label: "DS Adoption Rate", badge: "+78 p.p.", caption: "Screens built with design system components." },
+    { title: "Operations and Satisfaction", text: "Mapping the operational workflow made disbursements traceable, so retailers can follow each proposal without contacting Support. The index tracks status inquiries against a baseline of 100.", media: "img18", from: 100, to: 55, unit: "", label: "Support Contact Rate", badge: "-45%", caption: "Support contacts about proposal status (base 100)." },
+  ],
+  rating: { title: "Does this work\ndeserve a like?", text: "Let me know if you truly enjoyed my work, and if it makes sense, let’s schedule a quick chat." },
+  extra: { wide: "img05", block05: "img06", grid: ["img07", "img08", "img09", "img10"], strip: ["img11", "img12", "img13", "img14"] },
 };

@@ -5,8 +5,8 @@ import { playGlitch } from "./effectGlitchPixeled";
  * Minimal router. Real site: path routes ("/" and "/work-itau", History API + a SPA rewrite in vercel.json).
  * Artifact preview (VITE_ROUTE_MODE="hash"): a single-file page cannot serve paths, so the same routes live in the hash ("#/work-itau").
  */
-export type Route = "/" | "/work-itau" | "/work-vicore";
-export const ROUTES: Route[] = ["/", "/work-itau", "/work-vicore"];
+export type Route = "/" | "/work-itau" | "/work-vicore" | "/work-autobanking";
+export const ROUTES: Route[] = ["/", "/work-itau", "/work-vicore", "/work-autobanking"];
 const HASH_MODE = import.meta.env.VITE_ROUTE_MODE === "hash";
 
 const read = (): Route => {

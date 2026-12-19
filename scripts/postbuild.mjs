@@ -1,4 +1,4 @@
-// After `vite build`: prerender "/", "/work-itau" and "/work-vicore" into static HTML (crawlers / LLMs without JS) and write SEO files.
+// After `vite build`: prerender "/", "/work-itau", "/work-vicore" and "/work-autobanking" into static HTML (crawlers / LLMs without JS) and write SEO files.
 // SITE_URL (env) is the canonical origin; switch it when the custom domain is live.
 // VITE_CONTACT_EMAIL (env, optional) is added to the structured data / llms.txt when set.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
@@ -60,6 +60,16 @@ try {
         inLanguage: "en-US", isPartOf: { "@id": `${SITE}/#website` },
       }],
     },
+    {
+      route: "/work-autobanking", file: "dist/work-autobanking.html", path: "/work-autobanking",
+      title: "AutoBanking CaaS - Luiz Barros",
+      desc: content.AUTOBANKING.subtitle,
+      ld: [{
+        "@context": "https://schema.org", "@type": "CreativeWork", name: content.AUTOBANKING.title, url: `${SITE}/work-autobanking`, description: content.AUTOBANKING.subtitle,
+        creator: { "@id": `${SITE}/#person` }, about: "Product design case study: a multi-brand React design system, a phased credit simulation and automated KYC onboarding for AutoBanking's automotive Credit-as-a-Service platforms (AutoCred, CarPago and Floor Plan).",
+        inLanguage: "en-US", isPartOf: { "@id": `${SITE}/#website` },
+      }],
+    },
   ];
 
   for (const pg of pages) {
@@ -98,8 +108,8 @@ try {
   writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     pages.map((p) => `  <url><loc>${SITE}${p.path === "/" ? "/" : p.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
   const faq = content.FAQ.map((f) => `- ${f.q} ${f.a}`).join("\n");
-  writeFileSync("dist/llms.txt", `# Luiz Barros\n\n> Lead Product Designer & AI Engineer based in São Paulo, Brazil (UTC-3). 12+ years designing digital products in fintech, mobility, proptech and telecom, with a focus on design systems and design-to-code. Founder of OMN1 Design, a design-led product and engineering studio.\n\n## Pages\n- [Portfolio](${SITE}/): intro, selected work, principles and FAQ\n- [BikeItaú & Ifood App case study](${SITE}/work-itau): app redesign, multi-brand design system, MFA fraud prevention and a gamified bike rebalancing program at Tembici\n- [Vicore Telemedicine case study](${SITE}/work-vicore): landing pages, telemedicine and weight-loss app, design system and growth design for a B2B2C healthtech\n\n## Contact\n${MAIL ? `- Email: ${MAIL}\n` : ""}- LinkedIn: ${content.LINKS.linkedin}\n- Book a 30-minute call: ${content.LINKS.bookCall}\n\n## FAQ\n${faq}\n`);
-  for (const f of ["dist/work-itau.html", "dist/work-vicore.html"]) if (!existsSync(f)) throw new Error("missing " + f);
+  writeFileSync("dist/llms.txt", `# Luiz Barros\n\n> Lead Product Designer & AI Engineer based in São Paulo, Brazil (UTC-3). 12+ years designing digital products in fintech, mobility, proptech and telecom, with a focus on design systems and design-to-code. Founder of OMN1 Design, a design-led product and engineering studio.\n\n## Pages\n- [Portfolio](${SITE}/): intro, selected work, principles and FAQ\n- [BikeItaú & Ifood App case study](${SITE}/work-itau): app redesign, multi-brand design system, MFA fraud prevention and a gamified bike rebalancing program at Tembici\n- [Vicore Telemedicine case study](${SITE}/work-vicore): landing pages, telemedicine and weight-loss app, design system and growth design for a B2B2C healthtech\n- [AutoBanking CaaS case study](${SITE}/work-autobanking): multi-brand React design system, phased credit simulation and KYC onboarding for automotive Credit-as-a-Service (Qi Tech)\n\n## Contact\n${MAIL ? `- Email: ${MAIL}\n` : ""}- LinkedIn: ${content.LINKS.linkedin}\n- Book a 30-minute call: ${content.LINKS.bookCall}\n\n## FAQ\n${faq}\n`);
+  for (const f of ["dist/work-itau.html", "dist/work-vicore.html", "dist/work-autobanking.html"]) if (!existsSync(f)) throw new Error("missing " + f);
 } finally {
   await vite.close();
 }
