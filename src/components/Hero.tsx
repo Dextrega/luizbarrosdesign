@@ -22,7 +22,7 @@ export function Hero({ entered, onContact }: { entered: boolean; onContact: () =
         </p>
         <div className="hero__actions">
           <ButtonCTA className="w-x20" appearance="outlined" href="#work" onClick={go("work")}>MY WORK</ButtonCTA>
-          <ButtonCTA className="w-x20" appearance="solid" onClick={onContact}>LET'S TALK</ButtonCTA>
+          <ButtonCTA className="w-x20" appearance="solid" onClick={onContact}>BOOK A CALL</ButtonCTA>
         </div>
       </div>
     </section>

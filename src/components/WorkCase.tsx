@@ -232,7 +232,7 @@ function Case({ onContact, route }: { onContact: () => void; route: Route }) {
           </div>
           <div className="rate__actions">
             <LikeButton />
-            <ButtonCTA className="w-x20" appearance="solid" onClick={onContact}>LET’S TALK</ButtonCTA>
+            <ButtonCTA className="w-x20" appearance="solid" onClick={onContact}>BOOK A CALL</ButtonCTA>
           </div>
         </div>
       </section>

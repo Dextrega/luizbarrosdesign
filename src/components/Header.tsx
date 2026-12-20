@@ -64,7 +64,7 @@ export function Header({ entered, onContact }: { entered: boolean; onContact: ()
           ))}
         </nav>
         <span className="menu-item" style={{ ["--i" as string]: NAV.length }}>
-          <ButtonCTA size="sm" appearance="solid" onClick={onContact}>LET'S TALK</ButtonCTA>
+          <ButtonCTA size="sm" appearance="solid" onClick={onContact}>BOOK A CALL</ButtonCTA>
         </span>
       </div>
     </header>
