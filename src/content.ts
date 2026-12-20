@@ -72,7 +72,7 @@ export const WORK: { n: string; meta: string; title: string; img: string; to?: "
   { n: ".02", meta: "@qitech / 2025", title: "AutoBanking CaaS", img: "img/work-autobanking.webp", to: "/work-autobanking" },
   { n: ".03", meta: "@alelo / 2025", title: "MeuAlelo Platform\n& RangoDS", img: "img/work-alelo.webp" },
   { n: ".04", meta: "@ucondo / 2024", title: "uCondo SaaS Platform", img: "img/work-ucondo.webp" },
-  { n: ".05", meta: "@bikeitau / 2026", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },
+  { n: ".05", meta: "@bikeitau / 2018", title: "BikeItaú bikesharing app", img: "img/work-bikeitau.jpg", to: "/work-itau" },
 ];
 
 export const FAQ = [
