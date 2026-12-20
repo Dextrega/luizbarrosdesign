@@ -612,14 +612,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes consent-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, calc(100% + var(--sp-lg))); } }
 .consent__text { display: flex; flex-direction: column; gap: var(--sp-xs); width: 100%; }
 .consent__head { display: flex; align-items: center; justify-content: center; gap: var(--sp-sm); width: 100%; }
-.consent__title { flex: 1 0 0; min-width: 1px; font-size: 20px; line-height: 28px; color: var(--t-on-vstrong); }
-.consent__body { font-size: 16px; line-height: 24px; color: var(--t-inv-vstrong); }
+.consent__title { flex: 1 0 0; min-width: 1px; font-size: 16px; line-height: 24px; /* Body MD */ color: var(--t-on-vstrong); }
+.consent__body { font-size: 14px; line-height: 20px; /* Body SM */ color: var(--t-inv-vstrong); }
 .consent__x { flex: none; width: 32px; padding: 0; }
 .consent__actions { display: flex; gap: var(--sp-sm); align-items: flex-start; }
 @media (max-width: 640px) {
   .consent { bottom: var(--sp-sm); width: calc(100% - 32px); padding: var(--sp-sm); }
-  .consent__title { font-size: 18px; line-height: 24px; }
-  .consent__body { font-size: 14px; line-height: 20px; }
   .consent__actions { width: 100%; }
   .consent__actions .cta { flex: 1; width: auto; }
 }
