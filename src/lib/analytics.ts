@@ -17,14 +17,12 @@ export function saveConsent(v: Consent) {
   try { localStorage.setItem(KEY, v); } catch { /* storage blocked: the choice just won't persist */ }
 }
 
-const disabled = () =>
-  import.meta.env.VITE_ROUTE_MODE === "hash" || import.meta.env.VITE_CONTACT_MODE === "demo" ||
-  typeof window === "undefined" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-
 let started = false;
 /** Starts PostHog (lazy chunk). Only call after consent was granted. */
 export function startAnalytics() {
-  if (started || disabled()) return;
+  // Build-time constants stay inline so the artifact build drops the posthog-js import entirely.
+  if (import.meta.env.VITE_ROUTE_MODE === "hash" || import.meta.env.VITE_CONTACT_MODE === "demo") return;
+  if (started || typeof window === "undefined" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   started = true;
   const start = () =>
     import("posthog-js").then(({ default: posthog }) => {
