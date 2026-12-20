@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Contact } from "./components/Contact";
+import { CookieConsent } from "./components/CookieConsent";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Indicators } from "./components/Indicators";
@@ -52,6 +53,7 @@ export default function App() {
       )}
       <Footer />
       {contactOpen && <Contact onClose={closeContact} openerRef={opener} />}
+      <CookieConsent ready={entered} />
     </>
   );
 }
