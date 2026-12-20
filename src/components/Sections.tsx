@@ -9,11 +9,11 @@ export const Label = ({ name, light }: { name: string; light?: boolean }) => (
   <p className={`label mono ${light ? "label--light" : ""}`}><span className="label__dim">&lt; </span>{name}<span className="label__dim"> /&gt;</span></p>
 );
 
-/** Block03 — background image (img/block03.webp, 2000×1332) with parallax; the quote container is 800×400, bottom-right. */
+/** Block03 — background video (media/block03-video.webm, 1280×720, 10s loop, poster = first frame) with parallax; the quote container is 800×400, bottom-right. */
 export function Quote() {
   return (
     <section className="block03 light" aria-label="Quote">
-      <div className="block03__bg" data-parallax="0.15" data-parallax-max="80"><img src="img/block03.webp" alt="" width={2000} height={1332} loading="lazy" decoding="async" /></div>
+      <div className="block03__bg" data-parallax="0.15" data-parallax-max="80"><video src="media/block03-video.webm" poster="img/block03-poster.webp" width={1280} height={720} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" /></div>
       <div className="block03__box">
         <p className="block03__quote">“Good ideas are born from a good conversation. Good solutions are crafted through strategy, boldness, and personality.”</p>
         <img className="block03__avatar" src="img/avatar.png" alt="Luiz Barros" width={48} height={48} />
